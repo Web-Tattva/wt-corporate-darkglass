@@ -1,0 +1,116 @@
+[
+  {
+    "slug": "manufacturing",
+    "name": "Manufacturing",
+    "icon": "factory",
+    "summary": "ERP, shop-floor apps and plant dashboards for auto components, engineering, plastics and electrical manufacturers.",
+    "image": {
+      "src": "/images/industry-manufacturing.webp",
+      "alt": "Automated production line with orange robotic equipment",
+      "width": 1600,
+      "height": 1000
+    },
+    "points": [
+      "Production planning and MRP",
+      "Machine and OEE dashboards",
+      "Quality and traceability records",
+      "Dealer and service apps"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "pharma",
+    "name": "Pharma and life sciences",
+    "icon": "flask-conical",
+    "summary": "Validated systems for batch records, QC labs and distribution, built for audits by regulators and customers.",
+    "image": {
+      "src": "/images/industry-pharma.webp",
+      "alt": "Lab technician in gloves operating laboratory equipment",
+      "width": 1600,
+      "height": 1000
+    },
+    "points": [
+      "Batch and lot traceability",
+      "GxP-ready audit trails",
+      "QC lab workflows",
+      "Cold-chain distribution"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "logistics",
+    "name": "Logistics and transport",
+    "icon": "truck",
+    "summary": "Fleet, trip and warehouse software with live tracking, e-way bills and proof of delivery on mobile.",
+    "image": {
+      "src": "/images/industry-logistics.webp",
+      "alt": "Aerial view of a truck on a highway between fields",
+      "width": 1600,
+      "height": 1000
+    },
+    "points": [
+      "Trip and fleet management",
+      "E-way bill automation",
+      "Driver app with POD",
+      "Freight billing"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "distribution",
+    "name": "Distribution and FMCG",
+    "icon": "boxes",
+    "summary": "Multi-warehouse stock, beat planning and secondary sales tracking for distributors and FMCG brands.",
+    "image": {
+      "src": "/images/industry-distribution.webp",
+      "alt": "Tall warehouse racks with pallets and a forklift",
+      "width": 1600,
+      "height": 1000
+    },
+    "points": [
+      "Multi-warehouse inventory",
+      "Salesman beat plans",
+      "Secondary sales visibility",
+      "Scheme and claim tracking"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "bfsi",
+    "name": "Banking, NBFC and fintech",
+    "icon": "landmark",
+    "summary": "Cloud and security operations that meet RBI and SEBI expectations, plus lending and collection apps.",
+    "image": {
+      "src": "/images/industry-bfsi.webp",
+      "alt": "Close-up of Indian banknotes",
+      "width": 1600,
+      "height": 1000
+    },
+    "points": [
+      "RBI-aligned cloud setup",
+      "24x7 SOC and CERT-In reporting",
+      "Loan origination workflows",
+      "Collection apps"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "healthcare",
+    "name": "Hospitals and healthcare",
+    "icon": "hospital",
+    "summary": "Secure hosting, HR rosters and integrations for hospitals, diagnostic chains and healthtech companies.",
+    "image": {
+      "src": "/images/industry-healthcare.webp",
+      "alt": "Clean, empty hospital corridor with waiting benches",
+      "width": 1600,
+      "height": 1000
+    },
+    "points": [
+      "Patient data protection",
+      "Roster and payroll for staff",
+      "HIS and lab integrations",
+      "ABDM-ready APIs"
+    ],
+    "featured": true
+  }
+]

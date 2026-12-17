@@ -1,7 +1,62 @@
 [
-  { "question": "Which areas do you serve?", "answer": "We serve all of Pune and nearby areas. Message us your location and we will confirm availability." },
-  { "question": "How do I book?", "answer": "Call us, send a WhatsApp message or use the contact form. We will confirm a time slot that suits you." },
-  { "question": "How much does it cost?", "answer": "Prices depend on the service. You always get a clear quote before any work starts, with no hidden charges." },
-  { "question": "Which payment methods do you accept?", "answer": "We accept UPI, cards, bank transfer and cash." },
-  { "question": "Can I reschedule?", "answer": "Yes. Let us know at least a few hours in advance and we will find a new slot." }
+  {
+    "question": "Where is our data stored?",
+    "answer": "All SaaS platforms run in the AWS Mumbai region with disaster recovery in Hyderabad. Private cloud clients are hosted in our dedicated racks in Navi Mumbai. Your data never leaves India unless you ask for it.",
+    "products": [
+      "nexora-erp-cloud",
+      "peopledesk-hrms",
+      "managed-cloud-devops"
+    ]
+  },
+  {
+    "question": "How long does an ERP implementation take?",
+    "answer": "Most single-plant manufacturers go live in 8 to 10 weeks; multi-plant rollouts take 12 to 14 weeks. We agree a fixed scope and plan before we start, and the price does not change unless the scope does.",
+    "products": [
+      "nexora-erp-cloud"
+    ]
+  },
+  {
+    "question": "Can we start with a few modules and add more later?",
+    "answer": "Yes. Many clients start with inventory and sales, then add production and finance. Pricing is per module and per user, so you pay for what you use.",
+    "products": [
+      "nexora-erp-cloud",
+      "peopledesk-hrms"
+    ]
+  },
+  {
+    "question": "Do you handle statutory changes in payroll?",
+    "answer": "Yes. Our compliance team tracks PF, ESI, professional tax, labour welfare fund and TDS changes for every state and updates PeopleDesk before they take effect.",
+    "products": [
+      "peopledesk-hrms"
+    ]
+  },
+  {
+    "question": "What does the SOC need from us to start?",
+    "answer": "Admin access to install log collectors and endpoint agents, a list of critical systems and an escalation matrix. Onboarding takes about three weeks, and we tune detections for another month.",
+    "products": [
+      "secureops-soc"
+    ]
+  },
+  {
+    "question": "Who owns the source code in a custom project?",
+    "answer": "You do. Code lives in your repository from day one, and full IP transfer is in the contract. We also hand over documentation and run a knowledge transfer at the end.",
+    "products": [
+      "custom-software-development"
+    ]
+  },
+  {
+    "question": "Which clouds do you manage?",
+    "answer": "AWS, Microsoft Azure and Google Cloud, and hybrid setups with on-premise servers. Our engineers hold professional-level certifications on all three.",
+    "products": [
+      "managed-cloud-devops"
+    ]
+  },
+  {
+    "question": "How do support and SLAs work?",
+    "answer": "Every plan includes email, phone and WhatsApp support. Critical issues are answered in 15 minutes around the clock; others within business hours. SLAs and service credits are written into the contract."
+  },
+  {
+    "question": "How do we pay?",
+    "answer": "SaaS plans are billed monthly or annually in INR with GST, by bank transfer or UPI AutoPay. Projects are billed by milestone. Government buyers can order through GeM."
+  }
 ]

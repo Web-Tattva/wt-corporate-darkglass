@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Sahyadri Auto Components",
+    "industry": "Manufacturing",
+    "style": "sans",
+    "sample": true
+  },
+  {
+    "name": "Indus Lifesciences",
+    "industry": "Pharma",
+    "style": "serif",
+    "sample": true
+  },
+  {
+    "name": "Godavari Logistics",
+    "industry": "Logistics",
+    "style": "wide",
+    "sample": true
+  },
+  {
+    "name": "Konkan Fresh Foods",
+    "industry": "FMCG",
+    "style": "serif",
+    "sample": true
+  },
+  {
+    "name": "Pragati Finserv",
+    "industry": "NBFC",
+    "style": "mono",
+    "sample": true
+  },
+  {
+    "name": "Vaidya Hospitals",
+    "industry": "Healthcare",
+    "style": "serif",
+    "sample": true
+  },
+  {
+    "name": "Tapi Polymers",
+    "industry": "Manufacturing",
+    "style": "wide",
+    "sample": true
+  },
+  {
+    "name": "Shivneri Distributors",
+    "industry": "Distribution",
+    "style": "sans",
+    "sample": true
+  },
+  {
+    "name": "Aranya Solar",
+    "industry": "Renewables",
+    "style": "mono",
+    "sample": true
+  },
+  {
+    "name": "Kaveri Electricals",
+    "industry": "Manufacturing",
+    "style": "sans",
+    "sample": true
+  },
+  {
+    "name": "Mitra Microfinance",
+    "industry": "BFSI",
+    "style": "wide",
+    "sample": true
+  },
+  {
+    "name": "Nilgiri Diagnostics",
+    "industry": "Healthcare",
+    "style": "mono",
+    "sample": true
+  }
+]

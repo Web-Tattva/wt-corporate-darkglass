@@ -99,6 +99,7 @@ export function Footer({ site, legalPages }: FooterProps) {
         <Container className="flex flex-col gap-2 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>{copyrightText(site)}</p>
           {site.compliance.gstin ? <p>{ui.footer.gstin}: {site.compliance.gstin}</p> : null}
+          {site.compliance.cin ? <p>{ui.footer.cin}: {site.compliance.cin}</p> : null}
         </Container>
       </div>
     </footer>

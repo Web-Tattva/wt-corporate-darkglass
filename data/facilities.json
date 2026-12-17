@@ -1,0 +1,63 @@
+[
+  {
+    "slug": "pune-hq",
+    "name": "Head office and engineering centre",
+    "location": "Baner, Pune",
+    "area": "62,000 sq ft",
+    "summary": "Our head office and largest engineering centre: product teams, design studio, the 24x7 security operations centre and the client experience centre where buyers see live demos.",
+    "image": {
+      "src": "/images/facility-pune-hq.webp",
+      "alt": "Bright atrium of a modern glass office building",
+      "width": 1600,
+      "height": 1000
+    },
+    "capabilities": [
+      "550 seats across 4 floors",
+      "24x7 SOC with biometric access",
+      "Client experience centre",
+      "Dual power feeds and 100% DG backup",
+      "Two ISP links per floor",
+      "ISO 27001 certified premises"
+    ]
+  },
+  {
+    "slug": "nagpur-delivery-centre",
+    "name": "Nagpur delivery centre",
+    "location": "MIHAN SEZ, Nagpur",
+    "area": "38,000 sq ft",
+    "summary": "Our second delivery centre in the MIHAN special economic zone, running implementation, support and the night shift of the network operations centre.",
+    "image": {
+      "src": "/images/facility-nagpur.webp",
+      "alt": "Open-plan office with rows of desks and computers",
+      "width": 1600,
+      "height": 1000
+    },
+    "capabilities": [
+      "320 seats, SEZ unit",
+      "Network operations centre",
+      "Implementation and support desk",
+      "Training rooms for client teams",
+      "Business continuity site for Pune"
+    ]
+  },
+  {
+    "slug": "mumbai-data-centre",
+    "name": "Private cloud racks",
+    "location": "Tier III partner data centre, Navi Mumbai",
+    "area": "24 racks",
+    "summary": "Dedicated, caged racks in a Tier III partner data centre for clients who need private cloud or data that must not leave a specific facility. Disaster recovery runs to a second site in Hyderabad.",
+    "image": {
+      "src": "/images/facility-datacentre.webp",
+      "alt": "Neatly patched network cables in a data centre rack",
+      "width": 1600,
+      "height": 1000
+    },
+    "capabilities": [
+      "Tier III, N+1 power and cooling",
+      "Caged racks with CCTV",
+      "10 Gbps carrier-neutral connectivity",
+      "DR replication to Hyderabad",
+      "Hardware security modules"
+    ]
+  }
+]

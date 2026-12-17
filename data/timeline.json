@@ -1,0 +1,32 @@
+[
+  {
+    "year": "2009",
+    "title": "Founded in a Baner apartment",
+    "description": "Three engineers start building custom software for Pune manufacturers."
+  },
+  {
+    "year": "2013",
+    "title": "First SaaS product",
+    "description": "Nexora ERP launches with 12 customers, all from the Chakan auto belt."
+  },
+  {
+    "year": "2016",
+    "title": "ISO 27001 and the move to cloud",
+    "description": "Certified for information security; every customer moved to managed cloud."
+  },
+  {
+    "year": "2019",
+    "title": "Nagpur delivery centre",
+    "description": "Opened a 320-seat SEZ centre and the 24x7 network operations centre."
+  },
+  {
+    "year": "2022",
+    "title": "SecureOps SOC",
+    "description": "Launched managed security after clients asked us to watch their systems too."
+  },
+  {
+    "year": "2025",
+    "title": "1,200 customers, 9 countries",
+    "description": "PeopleDesk and FieldOps cross 3.5 lakh daily users across India and the Gulf."
+  }
+]

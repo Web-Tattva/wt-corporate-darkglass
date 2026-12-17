@@ -15,23 +15,49 @@
 import { z } from "zod";
 
 import {
+  brochuresSchema,
+  caseStudiesSchema,
+  categoriesSchema,
+  certificationsSchema,
+  clientsSchema,
+  equipmentListSchema,
+  facilitiesSchema,
   faqsSchema,
-  gallerySchema,
+  industriesSchema,
   legalSchema,
-  servicesSchema,
+  officesSchema,
+  openingsSchema,
+  presenceSchema,
+  processSchema,
+  productsSchema,
   siteSchema,
   statsSchema,
   teamSchema,
   testimonialsSchema,
+  timelineSchema,
+  trustBadgesSchema,
+  type Brochure,
+  type CaseStudy,
+  type Category,
+  type Certification,
+  type Client,
+  type Equipment,
+  type Facility,
   type Faq,
-  type GalleryItem,
+  type Industry,
   type LegalKey,
   type LegalPage,
-  type Service,
+  type Milestone,
+  type Office,
+  type Opening,
+  type PresencePoint,
+  type ProcessStep,
+  type Product,
   type Site,
   type Stat,
   type TeamMember,
   type Testimonial,
+  type TrustBadge,
   type UiStrings,
 } from "./schema";
 import { fillTemplate } from "./template";
@@ -66,27 +92,62 @@ const loadSite = once(async () =>
 const loadLegal = once(async () =>
   parse("content/legal.json", legalSchema, (await import("@content/legal.json")).default),
 );
-const loadServices = once(async () =>
-  parse("data/services.json", servicesSchema, (await import("@data/services.json")).default),
+const loadProducts = once(async () =>
+  parse("data/products.json", productsSchema, (await import("@data/products.json")).default),
+);
+const loadCategories = once(async () =>
+  parse("data/categories.json", categoriesSchema, (await import("@data/categories.json")).default),
+);
+const loadIndustries = once(async () =>
+  parse("data/industries.json", industriesSchema, (await import("@data/industries.json")).default),
+);
+const loadBrochures = once(async () =>
+  parse("data/brochures.json", brochuresSchema, (await import("@data/brochures.json")).default),
+);
+const loadCertifications = once(async () =>
+  parse("data/certifications.json", certificationsSchema, (await import("@data/certifications.json")).default),
+);
+const loadFacilities = once(async () =>
+  parse("data/facilities.json", facilitiesSchema, (await import("@data/facilities.json")).default),
+);
+const loadEquipmentList = once(async () =>
+  parse("data/equipment.json", equipmentListSchema, (await import("@data/equipment.json")).default),
+);
+const loadClients = once(async () =>
+  parse("data/clients.json", clientsSchema, (await import("@data/clients.json")).default),
+);
+const loadCaseStudies = once(async () =>
+  parse("data/case-studies.json", caseStudiesSchema, (await import("@data/case-studies.json")).default),
+);
+const loadTimeline = once(async () =>
+  parse("data/timeline.json", timelineSchema, (await import("@data/timeline.json")).default),
+);
+const loadOpenings = once(async () =>
+  parse("data/openings.json", openingsSchema, (await import("@data/openings.json")).default),
+);
+const loadOffices = once(async () =>
+  parse("data/offices.json", officesSchema, (await import("@data/offices.json")).default),
+);
+const loadPresence = once(async () =>
+  parse("data/presence.json", presenceSchema, (await import("@data/presence.json")).default),
 );
 const loadTeam = once(async () =>
   parse("data/team.json", teamSchema, (await import("@data/team.json")).default),
 );
 const loadTestimonials = once(async () =>
-  parse(
-    "data/testimonials.json",
-    testimonialsSchema,
-    (await import("@data/testimonials.json")).default,
-  ),
+  parse("data/testimonials.json", testimonialsSchema, (await import("@data/testimonials.json")).default),
 );
 const loadFaqs = once(async () =>
   parse("data/faqs.json", faqsSchema, (await import("@data/faqs.json")).default),
 );
-const loadGallery = once(async () =>
-  parse("data/gallery.json", gallerySchema, (await import("@data/gallery.json")).default),
-);
 const loadStats = once(async () =>
   parse("data/stats.json", statsSchema, (await import("@data/stats.json")).default),
+);
+const loadTrustBadges = once(async () =>
+  parse("data/trust-badges.json", trustBadgesSchema, (await import("@data/trust-badges.json")).default),
+);
+const loadProcess = once(async () =>
+  parse("data/process.json", processSchema, (await import("@data/process.json")).default),
 );
 
 /* -------------------------------------------------------------------------- */
@@ -131,47 +192,116 @@ export async function getTemplateVars(): Promise<Record<string, string>> {
 /* Collections                                                                */
 /* -------------------------------------------------------------------------- */
 
-export async function getServices(): Promise<Service[]> {
-  return loadServices();
+export async function getProducts(filter: { category?: string; industry?: string; featured?: boolean } = {}): Promise<Product[]> {
+  return (await loadProducts()).filter(
+    (p) =>
+      (!filter.category || p.category === filter.category) &&
+      (!filter.industry || p.industries.includes(filter.industry)) &&
+      (!filter.featured || p.featured),
+  );
 }
 
-export async function getFeaturedServices(): Promise<Service[]> {
-  return (await loadServices()).filter((s) => s.featured);
+export async function getProduct(slug: string): Promise<Product | undefined> {
+  return (await loadProducts()).find((p) => p.slug === slug);
 }
 
-export async function getService(slug: string): Promise<Service | undefined> {
-  return (await loadServices()).find((s) => s.slug === slug);
+/** Same-category products first, then the rest, excluding the product itself. */
+export async function getRelatedProducts(product: Product, limit = 3): Promise<Product[]> {
+  const others = (await loadProducts()).filter((p) => p.slug !== product.slug);
+  const same = others.filter((p) => p.category === product.category);
+  return [...same, ...others.filter((p) => p.category !== product.category)].slice(0, limit);
+}
+
+export async function getCategories(): Promise<Category[]> {
+  return loadCategories();
+}
+
+export async function getIndustries(filter: { featured?: boolean } = {}): Promise<Industry[]> {
+  return (await loadIndustries()).filter((i) => !filter.featured || i.featured);
+}
+
+export async function getBrochures(filter: { featured?: boolean } = {}): Promise<Brochure[]> {
+  return (await loadBrochures()).filter((b) => !filter.featured || b.featured);
+}
+
+export async function getBrochure(slug: string): Promise<Brochure | undefined> {
+  return (await loadBrochures()).find((b) => b.slug === slug);
+}
+
+export async function getCertifications(): Promise<Certification[]> {
+  return loadCertifications();
+}
+
+export async function getFacilities(): Promise<Facility[]> {
+  return loadFacilities();
+}
+
+export async function getEquipment(): Promise<Equipment[]> {
+  return loadEquipmentList();
+}
+
+export async function getClients(): Promise<Client[]> {
+  return loadClients();
+}
+
+export async function getCaseStudies(): Promise<CaseStudy[]> {
+  return loadCaseStudies();
+}
+
+export async function getTimeline(): Promise<Milestone[]> {
+  return loadTimeline();
+}
+
+export async function getOpenings(): Promise<Opening[]> {
+  return loadOpenings();
+}
+
+export async function getOffices(): Promise<Office[]> {
+  return loadOffices();
+}
+
+export async function getPresence(): Promise<PresencePoint[]> {
+  return loadPresence();
 }
 
 export async function getTeam(): Promise<TeamMember[]> {
   return loadTeam();
 }
 
-export async function getTestimonials(): Promise<Testimonial[]> {
-  return loadTestimonials();
+/** Testimonials, optionally only those tagged with a product slug. */
+export async function getTestimonials(filter: { product?: string } = {}): Promise<Testimonial[]> {
+  return (await loadTestimonials()).filter((t) => !filter.product || t.product === filter.product);
 }
 
-export async function getFaqs(): Promise<Faq[]> {
-  return loadFaqs();
-}
-
-export async function getGallery(): Promise<GalleryItem[]> {
-  return loadGallery();
+/** All FAQs, or (with a product slug) the ones tagged for that product. */
+export async function getFaqs(product?: string): Promise<Faq[]> {
+  const faqs = await loadFaqs();
+  return product ? faqs.filter((f) => f.products?.includes(product)) : faqs;
 }
 
 export async function getStats(): Promise<Stat[]> {
   return loadStats();
 }
 
+export async function getTrustBadges(): Promise<TrustBadge[]> {
+  return loadTrustBadges();
+}
+
+export async function getProcessSteps(): Promise<ProcessStep[]> {
+  return loadProcess();
+}
+
 /** Collections whose items have a slug and can be fetched one by one. */
 type SluggedCollections = {
-  services: Service;
+  products: Product;
+  brochures: Brochure;
 };
 
 const itemResolvers: {
   [C in keyof SluggedCollections]: (slug: string) => Promise<SluggedCollections[C] | undefined>;
 } = {
-  services: getService,
+  products: getProduct,
+  brochures: getBrochure,
 };
 
 /** Generic single-item lookup by slug. Returns undefined when not found. */

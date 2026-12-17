@@ -47,7 +47,7 @@ export function ContactForm({ copy, privacy, services, endpoint }: ContactFormPr
 
   async function onSubmit(values: ContactFormValues) {
     setStatus("idle");
-    const result = await submitForm("contact", values, endpoint);
+    const result = await submitForm({ kind: "contact", input: values }, endpoint);
     if (result.ok) {
       reset(DEFAULTS);
       setStatus("success");
@@ -58,7 +58,7 @@ export function ContactForm({ copy, privacy, services, endpoint }: ContactFormPr
 
   if (status === "success") {
     return (
-      <div role="status" className="flex flex-col items-center gap-3 rounded-xl border bg-card p-8 text-center">
+      <div role="status" className="flex flex-col items-center gap-3 glass-card rounded-xl p-8 text-center">
         <CircleCheck className="size-10 text-success" aria-hidden="true" />
         <p className="font-heading text-xl font-semibold">{copy.successTitle}</p>
         <p className="text-muted-foreground">{copy.successMessage}</p>

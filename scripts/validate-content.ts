@@ -12,16 +12,29 @@ import { join } from "node:path";
 
 import { z } from "zod";
 
-import { STATIC_ROUTES } from "../src/lib/routes";
+import { productPath, STATIC_ROUTES } from "../src/lib/routes";
 import {
+  brochuresSchema,
+  caseStudiesSchema,
+  categoriesSchema,
+  certificationsSchema,
+  clientsSchema,
+  equipmentListSchema,
+  facilitiesSchema,
   faqsSchema,
-  gallerySchema,
+  industriesSchema,
   legalSchema,
-  servicesSchema,
+  officesSchema,
+  openingsSchema,
+  presenceSchema,
+  processSchema,
+  productsSchema,
   siteSchema,
   statsSchema,
   teamSchema,
   testimonialsSchema,
+  timelineSchema,
+  trustBadgesSchema,
   type ImageData,
 } from "../src/lib/schema";
 import { fillTemplate } from "../src/lib/template";
@@ -53,12 +66,25 @@ function load<T extends z.ZodType>(file: string, schema: T): z.output<T> | undef
 
 const site = load("content/site.json", siteSchema);
 const legal = load("content/legal.json", legalSchema);
-const services = load("data/services.json", servicesSchema);
+const products = load("data/products.json", productsSchema);
+const categories = load("data/categories.json", categoriesSchema);
+const industries = load("data/industries.json", industriesSchema);
+const brochures = load("data/brochures.json", brochuresSchema);
+const certifications = load("data/certifications.json", certificationsSchema);
+const facilities = load("data/facilities.json", facilitiesSchema);
+const equipment = load("data/equipment.json", equipmentListSchema);
+const clients = load("data/clients.json", clientsSchema);
+const caseStudies = load("data/case-studies.json", caseStudiesSchema);
+const timeline = load("data/timeline.json", timelineSchema);
+const openings = load("data/openings.json", openingsSchema);
+const offices = load("data/offices.json", officesSchema);
+const presence = load("data/presence.json", presenceSchema);
 const team = load("data/team.json", teamSchema);
 const testimonials = load("data/testimonials.json", testimonialsSchema);
 const faqs = load("data/faqs.json", faqsSchema);
-const gallery = load("data/gallery.json", gallerySchema);
 const stats = load("data/stats.json", statsSchema);
+const badges = load("data/trust-badges.json", trustBadgesSchema);
+const process_ = load("data/process.json", processSchema);
 
 function duplicates(values: string[]): string[] {
   return [...new Set(values.filter((v, i) => values.indexOf(v) !== i))];
@@ -71,28 +97,69 @@ function checkImage(file: string, image: ImageData | undefined) {
   }
 }
 
-if (site && legal && services && team && testimonials && faqs && gallery && stats) {
+if (
+  site && legal && products && categories && industries && brochures && certifications && facilities &&
+  equipment && clients && caseStudies && timeline && openings && offices && presence && team &&
+  testimonials && faqs && stats && badges && process_
+) {
   const live = !site.demoBadge.enabled;
 
   // Slugs and uniqueness
-  for (const slug of duplicates(services.map((s) => s.slug))) {
-    errors.push(`data/services.json: duplicate slug "${slug}"`);
+  const slugged = [
+    ["data/products.json", products],
+    ["data/categories.json", categories],
+    ["data/industries.json", industries],
+    ["data/brochures.json", brochures],
+    ["data/facilities.json", facilities],
+    ["data/case-studies.json", caseStudies],
+    ["data/openings.json", openings],
+    ["content/legal.json", legal.pages],
+  ] as const;
+  for (const [file, list] of slugged) {
+    for (const slug of duplicates(list.map((x) => x.slug))) errors.push(`${file}: duplicate slug "${slug}"`);
   }
-  for (const slug of duplicates(legal.pages.map((p) => p.slug))) {
-    errors.push(`content/legal.json: duplicate slug "${slug}"`);
+  for (const q of duplicates(faqs.map((f) => f.question))) errors.push(`data/faqs.json: duplicate question "${q}"`);
+
+  // Cross-references between data files
+  const sets = {
+    product: new Set(products.map((p) => p.slug)),
+    category: new Set(categories.map((c) => c.slug)),
+    industry: new Set(industries.map((i) => i.slug)),
+    brochure: new Set(brochures.map((b) => b.slug)),
+  };
+  const ref = (file: string, kind: keyof typeof sets, value: string | undefined) => {
+    if (value !== undefined && !sets[kind].has(value)) errors.push(`${file}: unknown ${kind} slug "${value}"`);
+  };
+  products.forEach((p) => {
+    ref(`data/products.json (${p.slug}).category`, "category", p.category);
+    p.industries.forEach((i) => ref(`data/products.json (${p.slug}).industries`, "industry", i));
+    ref(`data/products.json (${p.slug}).brochure`, "brochure", p.brochure);
+  });
+  caseStudies.forEach((c) => c.products.forEach((p) => ref(`data/case-studies.json (${c.slug})`, "product", p)));
+  testimonials.forEach((t) => ref(`data/testimonials.json (${t.name})`, "product", t.product));
+  faqs.forEach((f) => f.products?.forEach((p) => ref(`data/faqs.json ("${f.question}")`, "product", p)));
+  for (const c of categories) {
+    if (!products.some((p) => p.category === c.slug)) warnings.push(`data/categories.json (${c.slug}): no products, so it is hidden`);
   }
-  for (const src of duplicates(gallery.map((g) => g.src))) {
-    warnings.push(`data/gallery.json: image used twice "${src}"`);
+
+  // Hero showcase: KPI tiles look best in pairs (2 columns on phones)
+  const kpiCount = site.pages.home.hero.showcase.kpis.length;
+  if (kpiCount % 2 === 1) {
+    warnings.push(`content/site.json pages.home.hero.showcase.kpis: ${kpiCount} tiles; use 2 or 4 so the phone grid has no gap`);
   }
-  for (const q of duplicates(faqs.map((f) => f.question))) {
-    errors.push(`data/faqs.json: duplicate question "${q}"`);
+
+  // Brochure files exist
+  for (const b of brochures) {
+    if (b.file.startsWith("/") && !existsSync(join(root, "public", b.file))) {
+      errors.push(`data/brochures.json (${b.slug}): file not found in /public: ${b.file}`);
+    }
   }
 
   // Internal links must point at real pages
   const enabledLegal = legal.pages.filter((p) => site.compliance.legalPages[p.key]);
   const knownRoutes = new Set<string>([
     ...STATIC_ROUTES,
-    ...services.map((s) => `/services/${s.slug}`),
+    ...products.map((p) => productPath(p.slug)),
     ...enabledLegal.map((p) => `/legal/${p.slug}`),
   ]);
   const normalize = (href: string) => {
@@ -107,8 +174,8 @@ if (site && legal && services && team && testimonials && faqs && gallery && stat
     ...(site.pages.home.hero.secondaryCta
       ? [["pages.home.hero.secondaryCta", site.pages.home.hero.secondaryCta.href] as const]
       : []),
-    ["pages.home.cta.primary", site.pages.home.cta.primary.href] as const,
-    ...(site.pages.home.cta.secondary ? [["pages.home.cta.secondary", site.pages.home.cta.secondary.href] as const] : []),
+    ["blocks.cta.primary", site.blocks.cta.primary.href] as const,
+    ...(site.blocks.cta.secondary ? [["blocks.cta.secondary", site.blocks.cta.secondary.href] as const] : []),
   ];
   for (const [where, href] of links) {
     if (href.startsWith("/") && !knownRoutes.has(normalize(href))) {
@@ -151,11 +218,12 @@ if (site && legal && services && team && testimonials && faqs && gallery && stat
 
   // Images exist in /public
   checkImage("content/site.json business.logo", site.business.logo);
-  checkImage("content/site.json pages.home.hero.image", site.pages.home.hero.image);
   checkImage("content/site.json pages.about.story.image", site.pages.about.story.image);
-  services.forEach((s) => checkImage(`data/services.json (${s.slug})`, s.image));
+  checkImage("content/site.json pages.quality.intro.image", site.pages.quality.intro.image);
+  products.forEach((p) => checkImage(`data/products.json (${p.slug})`, p.image));
+  industries.forEach((i) => checkImage(`data/industries.json (${i.slug})`, i.image));
+  facilities.forEach((f) => checkImage(`data/facilities.json (${f.slug})`, f.image));
   team.forEach((t) => checkImage(`data/team.json (${t.name})`, t.image));
-  gallery.forEach((g) => checkImage("data/gallery.json", g));
 
   // Opening hours sanity (closing after midnight, e.g. 18:00-02:00, is allowed but flagged)
   site.contact.hours.forEach((h, i) => {
@@ -183,11 +251,15 @@ if (site && legal && services && team && testimonials && faqs && gallery && stat
     ...testimonials.filter((t) => t.sample).map((t) => `testimonial "${t.name}"`),
     ...team.filter((t) => t.sample).map((t) => `team member "${t.name}"`),
     ...stats.filter((s) => s.sample).map((s) => `stat "${s.label}"`),
+    ...certifications.filter((c) => c.sample).map((c) => `certification "${c.code}"`),
+    ...clients.filter((c) => c.sample).map((c) => `client "${c.name}"`),
+    ...caseStudies.filter((c) => c.sample).map((c) => `case study "${c.slug}"`),
   ];
   const placeholders = [
     site.url.includes("example.com") && "url uses example.com",
     site.contact.email.endsWith("@example.com") && "contact.email uses example.com",
     site.contact.phone.includes("98765 43210") && "contact.phone is the sample number",
+    JSON.stringify(site).includes("919876543210") && "a link still uses the sample number (tel:/WhatsApp)",
   ].filter(Boolean) as string[];
 
   if (live) {

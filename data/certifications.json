@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Information security management",
+    "code": "ISO/IEC 27001:2022",
+    "issuer": "Accredited certification body (sample)",
+    "scope": "Software development, cloud operations and SOC services, Pune and Nagpur",
+    "certificateNo": "ISMS-0000-SAMPLE",
+    "validUntil": "Aug 2028",
+    "icon": "lock",
+    "sample": true
+  },
+  {
+    "name": "Quality management system",
+    "code": "ISO 9001:2015",
+    "issuer": "Accredited certification body (sample)",
+    "scope": "Design, development, implementation and support of software",
+    "certificateNo": "QMS-0000-SAMPLE",
+    "validUntil": "Aug 2028",
+    "icon": "badge-check",
+    "sample": true
+  },
+  {
+    "name": "IT service management",
+    "code": "ISO/IEC 20000-1:2018",
+    "issuer": "Accredited certification body (sample)",
+    "scope": "Managed cloud and 24x7 NOC services",
+    "certificateNo": "ITSM-0000-SAMPLE",
+    "validUntil": "Aug 2028",
+    "icon": "server",
+    "sample": true
+  },
+  {
+    "name": "Service organisation controls",
+    "code": "SOC 2 Type II",
+    "issuer": "Independent CPA firm (sample)",
+    "scope": "Security, availability and confidentiality of Nexora ERP Cloud and PeopleDesk",
+    "certificateNo": "SOC2-0000-SAMPLE",
+    "validUntil": "Report period to Mar 2027",
+    "icon": "shield-check",
+    "sample": true
+  },
+  {
+    "name": "Privacy information management",
+    "code": "ISO/IEC 27701:2019",
+    "issuer": "Accredited certification body (sample)",
+    "scope": "Processing of personal data in SaaS platforms",
+    "certificateNo": "PIMS-0000-SAMPLE",
+    "validUntil": "Aug 2028",
+    "icon": "fingerprint",
+    "sample": true
+  },
+  {
+    "name": "Process maturity appraisal",
+    "code": "CMMI Level 3",
+    "issuer": "Appraisal partner (sample)",
+    "scope": "Software development and services",
+    "certificateNo": "CMMI-0000-SAMPLE",
+    "validUntil": "Jun 2027",
+    "icon": "workflow",
+    "sample": true
+  }
+]

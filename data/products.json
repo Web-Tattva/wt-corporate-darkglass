@@ -1,0 +1,542 @@
+[
+  {
+    "slug": "nexora-erp-cloud",
+    "model": "NX-ERP",
+    "title": "Nexora ERP Cloud",
+    "category": "platforms",
+    "summary": "GST-ready cloud ERP for manufacturers and distributors: inventory, production, purchase, sales and finance in one system.",
+    "description": [
+      "Nexora ERP Cloud replaces spreadsheets and ageing desktop software with one cloud system for the whole business. Purchase, stores, production planning, quality, dispatch and accounts share one live database, so the numbers in a review meeting are the numbers on the shop floor.",
+      "It ships with Indian compliance built in: e-invoicing and e-way bills through the GST portal APIs, TDS, multi-GSTIN branches and Tally export for your auditor. Implementation takes 8 to 14 weeks with a fixed-scope plan."
+    ],
+    "icon": "layout-dashboard",
+    "image": {
+      "src": "/images/product-erp.webp",
+      "alt": "Analytics dashboard with charts on a laptop screen",
+      "width": 1200,
+      "height": 900
+    },
+    "highlights": [
+      "E-invoice and e-way bill built in",
+      "Multi-plant, multi-GSTIN",
+      "Production planning with MRP",
+      "Role-based approvals on mobile",
+      "Tally and Excel export",
+      "99.9% uptime SLA"
+    ],
+    "specs": [
+      {
+        "group": "Modules",
+        "label": "Core modules",
+        "value": "Purchase, inventory, production, quality, sales, finance"
+      },
+      {
+        "group": "Modules",
+        "label": "Compliance",
+        "value": "GST e-invoice, e-way bill, TDS, multi-GSTIN"
+      },
+      {
+        "group": "Modules",
+        "label": "Mobile apps",
+        "value": "Android and iOS approvals, stock lookup, dispatch"
+      },
+      {
+        "group": "Deployment",
+        "label": "Hosting",
+        "value": "Managed cloud, AWS Mumbai region (ap-south-1)"
+      },
+      {
+        "group": "Deployment",
+        "label": "Data residency",
+        "value": "All data stored in India"
+      },
+      {
+        "group": "Deployment",
+        "label": "Uptime SLA",
+        "value": "99.9% monthly"
+      },
+      {
+        "group": "Integrations",
+        "label": "APIs",
+        "value": "REST and webhooks, OpenAPI documented"
+      },
+      {
+        "group": "Integrations",
+        "label": "Connectors",
+        "value": "Tally, GST portal, banks (H2H), barcode and RFID printers"
+      },
+      {
+        "group": "Security",
+        "label": "Authentication",
+        "value": "SSO (SAML, Google, Microsoft), 2FA"
+      },
+      {
+        "group": "Security",
+        "label": "Backups",
+        "value": "Encrypted, every 6 hours, 35-day retention"
+      },
+      {
+        "group": "Commercials",
+        "label": "Users included",
+        "value": "25 named users"
+      },
+      {
+        "group": "Commercials",
+        "label": "Implementation",
+        "value": "8–14 weeks, fixed scope"
+      }
+    ],
+    "applications": [
+      "Discrete and process manufacturing",
+      "Distributors with multiple warehouses",
+      "Multi-branch traders with GST across states",
+      "Job-work and contract manufacturing"
+    ],
+    "industries": [
+      "manufacturing",
+      "distribution",
+      "pharma"
+    ],
+    "price": "From ₹24,900 / month + GST",
+    "leadTime": "Go-live in 8–14 weeks",
+    "brochure": "nexora-erp-cloud",
+    "featured": true,
+    "seo": {
+      "title": "Nexora ERP Cloud: GST-ready ERP for manufacturers",
+      "description": "Cloud ERP for Indian manufacturers and distributors with e-invoice, e-way bill, MRP and multi-plant stock. Hosted in India, 99.9% uptime SLA."
+    }
+  },
+  {
+    "slug": "peopledesk-hrms",
+    "model": "NX-HR",
+    "title": "PeopleDesk HRMS & Payroll",
+    "category": "platforms",
+    "summary": "HR, attendance and payroll with PF, ESI, PT and TDS handled for you, plus a mobile app every employee actually uses.",
+    "description": [
+      "PeopleDesk runs the full employee life cycle: onboarding, attendance with geo-fencing or biometric devices, leave, payroll, statutory filings, appraisals and exit. Payroll for 2,000 employees closes in under an hour.",
+      "Statutory rules for PF, ESI, professional tax and labour welfare fund are maintained by our compliance team for every state, and challans and returns are generated in the formats the portals accept."
+    ],
+    "icon": "users",
+    "image": {
+      "src": "/images/product-hrms.webp",
+      "alt": "Team meeting in a bright Indian co-working office",
+      "width": 1200,
+      "height": 900
+    },
+    "highlights": [
+      "PF, ESI, PT, LWF and TDS automated",
+      "Geo-fenced mobile attendance",
+      "Biometric device integration",
+      "Payslips and Form 16 on mobile",
+      "Multi-entity payroll",
+      "Appraisal and OKR module"
+    ],
+    "specs": [
+      {
+        "group": "Modules",
+        "label": "Core HR",
+        "value": "Onboarding, documents, org chart, exit"
+      },
+      {
+        "group": "Modules",
+        "label": "Time",
+        "value": "Shifts, attendance, leave, overtime"
+      },
+      {
+        "group": "Modules",
+        "label": "Payroll",
+        "value": "Salary, arrears, loans, reimbursements, F&F"
+      },
+      {
+        "group": "Compliance",
+        "label": "Statutory",
+        "value": "PF, ESI, PT, LWF, TDS, Form 16, 24Q"
+      },
+      {
+        "group": "Compliance",
+        "label": "States covered",
+        "value": "All Indian states and UTs"
+      },
+      {
+        "group": "Deployment",
+        "label": "Hosting",
+        "value": "Managed cloud, India region"
+      },
+      {
+        "group": "Deployment",
+        "label": "Mobile app",
+        "value": "Android and iOS, 9 Indian languages"
+      },
+      {
+        "group": "Integrations",
+        "label": "Devices",
+        "value": "Common biometric and face-recognition devices"
+      },
+      {
+        "group": "Integrations",
+        "label": "Accounting",
+        "value": "Nexora ERP, Tally and other ERPs via API"
+      },
+      {
+        "group": "Commercials",
+        "label": "Pricing basis",
+        "value": "Per active employee per month"
+      },
+      {
+        "group": "Commercials",
+        "label": "Minimum",
+        "value": "50 employees"
+      }
+    ],
+    "applications": [
+      "Factories with shift workers and contract labour",
+      "Multi-state sales and service teams",
+      "Hospitals and clinics with rotating rosters",
+      "Staffing and facility management firms"
+    ],
+    "industries": [
+      "manufacturing",
+      "healthcare",
+      "logistics"
+    ],
+    "price": "From ₹69 per employee / month",
+    "leadTime": "Live in 3–4 weeks",
+    "brochure": "peopledesk-hrms",
+    "featured": true
+  },
+  {
+    "slug": "fieldops-mobile",
+    "model": "NX-FO",
+    "title": "FieldOps Mobile",
+    "category": "platforms",
+    "summary": "Field service and dealer app: jobs, routes, spares, photos and customer sign-off, with offline mode for low-network areas.",
+    "description": [
+      "FieldOps gives service engineers and sales teams one app for the day: assigned jobs, route planning, checklists, spare part usage, photos and the customer's signature, all synced to the office the moment they get signal.",
+      "Managers see live job status on a map, SLA timers and first-time-fix rates. Customers get WhatsApp updates with the engineer's name and arrival time."
+    ],
+    "icon": "smartphone",
+    "image": {
+      "src": "/images/product-fieldops.webp",
+      "alt": "Hand holding a smartphone showing a mobile dashboard app",
+      "width": 1200,
+      "height": 900
+    },
+    "highlights": [
+      "Works offline, syncs later",
+      "WhatsApp updates to customers",
+      "Route and beat planning",
+      "Spare parts and van stock",
+      "Photo, signature and OTP proof",
+      "SLA and first-time-fix reports"
+    ],
+    "specs": [
+      {
+        "group": "App",
+        "label": "Platforms",
+        "value": "Android 9+, iOS 15+"
+      },
+      {
+        "group": "App",
+        "label": "Offline mode",
+        "value": "Up to 7 days of jobs cached"
+      },
+      {
+        "group": "App",
+        "label": "Languages",
+        "value": "English, Hindi, Marathi, Tamil, Telugu, Kannada"
+      },
+      {
+        "group": "Back office",
+        "label": "Dispatch",
+        "value": "Auto-assignment by skill, area and load"
+      },
+      {
+        "group": "Back office",
+        "label": "Reports",
+        "value": "SLA, first-time fix, engineer productivity"
+      },
+      {
+        "group": "Integrations",
+        "label": "Messaging",
+        "value": "WhatsApp Business API, SMS"
+      },
+      {
+        "group": "Integrations",
+        "label": "ERP",
+        "value": "Nexora ERP and other ERPs via API"
+      },
+      {
+        "group": "Commercials",
+        "label": "Pricing basis",
+        "value": "Per field user per month"
+      }
+    ],
+    "applications": [
+      "After-sales service for machines and appliances",
+      "Dealer and distributor visits",
+      "Installation and AMC teams",
+      "Solar and EV charger maintenance"
+    ],
+    "industries": [
+      "manufacturing",
+      "distribution",
+      "logistics"
+    ],
+    "price": "From ₹499 per user / month",
+    "leadTime": "Live in 2–3 weeks",
+    "brochure": "fieldops-mobile",
+    "featured": true
+  },
+  {
+    "slug": "managed-cloud-devops",
+    "model": "NX-MC",
+    "title": "Managed Cloud & DevOps",
+    "category": "cloud-and-security",
+    "summary": "We migrate, run and cost-optimise your workloads on AWS, Azure or Google Cloud, with 24x7 monitoring and a named cloud engineer.",
+    "description": [
+      "Our cloud team takes responsibility for your infrastructure: landing zone design, migration from on-premise servers, CI/CD pipelines, monitoring, patching, backups and monthly cost reviews.",
+      "Every client has a named cloud engineer and a 24x7 NOC behind them. Most clients cut their cloud bill by 25 to 40% in the first quarter through rightsizing, reserved capacity and storage tiering."
+    ],
+    "icon": "cloud",
+    "image": {
+      "src": "/images/product-cloud.webp",
+      "alt": "Server cooling fans lit in purple light in a data centre",
+      "width": 1200,
+      "height": 900
+    },
+    "highlights": [
+      "AWS, Azure and Google Cloud",
+      "Named cloud engineer",
+      "24x7 NOC monitoring",
+      "Monthly FinOps cost review",
+      "Infrastructure as code (Terraform)",
+      "DR drills twice a year"
+    ],
+    "specs": [
+      {
+        "group": "Scope",
+        "label": "Clouds",
+        "value": "AWS, Microsoft Azure, Google Cloud, hybrid"
+      },
+      {
+        "group": "Scope",
+        "label": "Services",
+        "value": "Migration, landing zone, CI/CD, monitoring, backups, patching"
+      },
+      {
+        "group": "Operations",
+        "label": "Monitoring",
+        "value": "24x7 NOC, Pune and Nagpur"
+      },
+      {
+        "group": "Operations",
+        "label": "Response time",
+        "value": "P1: 15 min, P2: 1 hour, P3: 4 hours"
+      },
+      {
+        "group": "Operations",
+        "label": "Uptime target",
+        "value": "99.95% for multi-AZ workloads"
+      },
+      {
+        "group": "Security",
+        "label": "Baseline",
+        "value": "CIS benchmarks, encrypted storage, least-privilege IAM"
+      },
+      {
+        "group": "Security",
+        "label": "Compliance support",
+        "value": "ISO 27001, SOC 2, RBI and SEBI cloud guidelines"
+      },
+      {
+        "group": "Commercials",
+        "label": "Pricing basis",
+        "value": "Fixed monthly fee by environment size"
+      }
+    ],
+    "applications": [
+      "Moving from on-premise servers to cloud",
+      "SaaS companies scaling past their first team",
+      "Regulated workloads (NBFC, insurance, healthcare)",
+      "E-commerce peaks and sale days"
+    ],
+    "industries": [
+      "bfsi",
+      "healthcare",
+      "distribution"
+    ],
+    "price": "From ₹45,000 / month + GST",
+    "leadTime": "Onboarding in 2–4 weeks",
+    "brochure": "managed-cloud-devops",
+    "featured": true
+  },
+  {
+    "slug": "secureops-soc",
+    "model": "NX-SOC",
+    "title": "SecureOps 24x7 SOC",
+    "category": "cloud-and-security",
+    "summary": "Managed detection and response from our security operations centre: SIEM, endpoint protection, threat hunting and incident response.",
+    "description": [
+      "SecureOps watches your servers, cloud accounts, firewalls and laptops around the clock. Our analysts triage alerts, hunt for threats and contain incidents, so your IT team is woken up only when it matters.",
+      "Monthly reports map controls to ISO 27001, the CERT-In directions and RBI guidelines, and a quarterly vulnerability assessment and phishing drill is included."
+    ],
+    "icon": "shield-check",
+    "image": {
+      "src": "/images/product-soc.webp",
+      "alt": "Desk with a monitor and a laptop showing lines of code",
+      "width": 1200,
+      "height": 900
+    },
+    "highlights": [
+      "24x7 analysts in India",
+      "CERT-In 6-hour incident reporting",
+      "Endpoint detection and response",
+      "Cloud posture monitoring",
+      "Quarterly VAPT and phishing drill",
+      "Incident response retainer"
+    ],
+    "specs": [
+      {
+        "group": "Coverage",
+        "label": "Sources",
+        "value": "Servers, endpoints, firewalls, M365/Google, AWS/Azure/GCP"
+      },
+      {
+        "group": "Coverage",
+        "label": "Log retention",
+        "value": "180 days hot, 1 year archive"
+      },
+      {
+        "group": "Response",
+        "label": "Mean time to respond",
+        "value": "Under 30 minutes for critical alerts"
+      },
+      {
+        "group": "Response",
+        "label": "Escalation",
+        "value": "Phone, WhatsApp and email, 24x7"
+      },
+      {
+        "group": "Compliance",
+        "label": "Frameworks",
+        "value": "ISO 27001, CERT-In directions, RBI, SEBI CSCRF"
+      },
+      {
+        "group": "Compliance",
+        "label": "Reports",
+        "value": "Monthly executive and technical reports"
+      },
+      {
+        "group": "Commercials",
+        "label": "Pricing basis",
+        "value": "Per endpoint and per log volume"
+      }
+    ],
+    "applications": [
+      "NBFCs and fintechs under RBI oversight",
+      "Hospitals with patient data",
+      "Manufacturers hit by ransomware risk",
+      "SaaS companies preparing for SOC 2"
+    ],
+    "industries": [
+      "bfsi",
+      "healthcare",
+      "manufacturing"
+    ],
+    "price": "From ₹1,20,000 / month + GST",
+    "leadTime": "Live in 3 weeks",
+    "brochure": "secureops-soc",
+    "featured": true
+  },
+  {
+    "slug": "custom-software-development",
+    "model": "NX-CSD",
+    "title": "Custom Software Development",
+    "category": "engineering-services",
+    "summary": "Dedicated teams of product managers, designers and engineers who build web, mobile and data products to your specification.",
+    "description": [
+      "When off-the-shelf software does not fit, our product teams build it: customer portals, dealer apps, internal tools, data platforms and integrations between the systems you already run.",
+      "You get a fixed core team, two-week sprints with a demo at the end of each, and full ownership of the source code and documentation from day one."
+    ],
+    "icon": "code",
+    "image": {
+      "src": "/images/product-custom-dev.webp",
+      "alt": "Two engineers working on code at monitors in a bright office",
+      "width": 1200,
+      "height": 900
+    },
+    "highlights": [
+      "Fixed team, two-week sprints",
+      "You own all source code",
+      "Web, mobile and data engineering",
+      "Design system and accessibility",
+      "Automated testing and CI/CD",
+      "12-month warranty on defects"
+    ],
+    "specs": [
+      {
+        "group": "Team",
+        "label": "Typical team",
+        "value": "1 PM, 1 designer, 3–5 engineers, 1 QA"
+      },
+      {
+        "group": "Team",
+        "label": "Locations",
+        "value": "Pune and Nagpur, overlap with UK and US hours"
+      },
+      {
+        "group": "Technology",
+        "label": "Web",
+        "value": "React, Next.js, Node.js, .NET, Java"
+      },
+      {
+        "group": "Technology",
+        "label": "Mobile",
+        "value": "React Native, Flutter, native Kotlin and Swift"
+      },
+      {
+        "group": "Technology",
+        "label": "Data",
+        "value": "PostgreSQL, Snowflake, dbt, Power BI"
+      },
+      {
+        "group": "Delivery",
+        "label": "Process",
+        "value": "Discovery sprint, then two-week sprints with demos"
+      },
+      {
+        "group": "Delivery",
+        "label": "Quality",
+        "value": "Code review, automated tests, OWASP checks"
+      },
+      {
+        "group": "Commercials",
+        "label": "Engagement",
+        "value": "Fixed price for defined scope, or monthly team"
+      },
+      {
+        "group": "Commercials",
+        "label": "IP",
+        "value": "Full IP transfer to the client"
+      }
+    ],
+    "applications": [
+      "Dealer and customer portals",
+      "Workflow apps replacing spreadsheets",
+      "Integrations between ERP, CRM and e-commerce",
+      "Data warehouses and dashboards"
+    ],
+    "industries": [
+      "manufacturing",
+      "distribution",
+      "bfsi",
+      "healthcare",
+      "pharma",
+      "logistics"
+    ],
+    "price": "Teams from ₹6.5 lakh / month",
+    "leadTime": "Team starts in 2–3 weeks",
+    "brochure": "custom-software-development",
+    "featured": true
+  }
+]

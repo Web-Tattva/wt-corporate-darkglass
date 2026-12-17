@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, type ReactNode } from "react";
+import { Paperclip, Upload, X } from "lucide-react";
+import { useId, useState, type ReactNode } from "react";
 import {
   useController,
   type Control,
@@ -105,7 +106,9 @@ function messageFor(code: string | undefined, messages: Record<string, string>) 
 }
 
 type TextFieldProps<T extends FieldValues> = BaseFieldProps<T> & {
-  type?: "text" | "email" | "tel" | "url" | "number";
+  type?: "text" | "email" | "tel" | "url" | "number" | "date";
+  /** Minimum value (e.g. today's date for type="date"). */
+  min?: string;
   autoComplete?: string;
   inputMode?: "text" | "email" | "tel" | "url" | "numeric";
   placeholder?: string;
@@ -123,6 +126,7 @@ export function TextField<T extends FieldValues>({
   autoComplete,
   inputMode,
   placeholder,
+  min,
 }: TextFieldProps<T>) {
   const id = useId();
   const { field, fieldState } = useController({ control, name });
@@ -142,6 +146,7 @@ export function TextField<T extends FieldValues>({
         autoComplete={autoComplete}
         inputMode={inputMode}
         placeholder={placeholder}
+        min={min}
         className="h-11"
         {...fieldA11y(id, !!error, !!description)}
         {...field}
@@ -280,6 +285,127 @@ export function CheckboxField<T extends FieldValues>({
         className="mt-0.5 size-5"
         {...fieldA11y(id, !!error, !!description)}
       />
+    </FieldShell>
+  );
+}
+
+type FileFieldProps<T extends FieldValues> = BaseFieldProps<T> & {
+  /** Accepted extensions, e.g. [".pdf", ".dwg"]. */
+  accept: readonly string[];
+  maxBytes: number;
+  maxFiles: number;
+  copy: { drop: string; browse: string; hint: string; hintSingle: string; remove: string; selected: string };
+};
+
+const formatBytes = (n: number) =>
+  n >= 1024 * 1024 ? `${(n / (1024 * 1024)).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`;
+
+/**
+ * Drag-and-drop file picker (UI only). Stores { name, size, type } metadata in the form value;
+ * the File objects are not uploaded anywhere (mock forms). Rejects wrong types, oversize files
+ * and too many files with the matching error code (fileType / fileSize / fileCount).
+ */
+export function FileField<T extends FieldValues>({
+  control,
+  name,
+  label,
+  optionalLabel,
+  errorMessages,
+  className,
+  accept,
+  maxBytes,
+  maxFiles,
+  copy,
+}: FileFieldProps<T>) {
+  const id = useId();
+  const { field, fieldState } = useController({ control, name });
+  const [dragging, setDragging] = useState(false);
+  const [localError, setLocalError] = useState<string | undefined>();
+  const files = (field.value ?? []) as { name: string; size: number; type: string }[];
+  const error = localError ? errorMessages[localError] : messageFor(fieldState.error?.message, errorMessages);
+  const hint = (maxFiles === 1 ? copy.hintSingle : copy.hint)
+    .replace("{types}", accept.map((a) => a.replace(".", "").toUpperCase()).join(", "))
+    .replace("{size}", formatBytes(maxBytes))
+    .replace("{count}", String(maxFiles));
+
+  function add(list: FileList | null) {
+    if (!list) return;
+    setLocalError(undefined);
+    const next = [...files];
+    for (const file of Array.from(list)) {
+      const ext = `.${file.name.split(".").pop()?.toLowerCase() ?? ""}`;
+      if (!accept.includes(ext)) return setLocalError("fileType");
+      if (file.size > maxBytes) return setLocalError("fileSize");
+      if (next.length >= maxFiles) return setLocalError("fileCount");
+      if (!next.some((f) => f.name === file.name && f.size === file.size)) {
+        next.push({ name: file.name, size: file.size, type: file.type || ext });
+      }
+    }
+    field.onChange(next);
+  }
+
+  return (
+    <FieldShell id={id} label={label} optionalLabel={optionalLabel} error={error} className={className}>
+      <div
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDragging(true);
+        }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setDragging(false);
+          add(e.dataTransfer.files);
+        }}
+        className={cn(
+          "flex flex-col items-center gap-2 rounded-md border-2 border-dashed px-4 py-6 text-center text-sm transition-colors",
+          dragging ? "border-primary bg-accent" : "border-input",
+          error && "border-destructive",
+        )}
+      >
+        <Upload className="size-6 text-muted-foreground" aria-hidden="true" />
+        <p>
+          {copy.drop}{" "}
+          <label className="cursor-pointer font-semibold text-primary underline underline-offset-4 focus-within:outline-2 focus-within:outline-ring">
+            {copy.browse}
+            <input
+              id={id}
+              type="file"
+              multiple={maxFiles > 1}
+              accept={accept.join(",")}
+              className="sr-only"
+              {...fieldA11y(id, !!error, false)}
+              onChange={(e) => {
+                add(e.target.files);
+                e.target.value = "";
+              }}
+              onBlur={field.onBlur}
+            />
+          </label>
+        </p>
+        <p className="text-xs text-muted-foreground">{hint}</p>
+      </div>
+      {files.length > 0 ? (
+        <ul aria-label={copy.selected} className="grid gap-2">
+          {files.map((f) => (
+            <li key={`${f.name}-${f.size}`} className="flex items-center gap-3 rounded-md border bg-card px-3 py-2 text-sm">
+              <Paperclip className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+              <span className="min-w-0 flex-1 truncate">{f.name}</span>
+              <span className="font-mono text-xs text-muted-foreground">{formatBytes(f.size)}</span>
+              <button
+                type="button"
+                onClick={() => field.onChange(files.filter((x) => x !== f))}
+                className="inline-flex size-10 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+              >
+                <X className="size-4" aria-hidden="true" />
+                <span className="sr-only">
+                  {copy.remove} {f.name}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </FieldShell>
   );
 }

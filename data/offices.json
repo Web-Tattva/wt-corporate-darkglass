@@ -1,0 +1,49 @@
+[
+  {
+    "name": "Head office and engineering centre",
+    "kind": "headquarters",
+    "address": "5th floor, Orion Tech Park, Baner–Balewadi Road, Baner, Pune, Maharashtra 411045",
+    "phone": "+91 98765 43210",
+    "email": "hello@example.com",
+    "hours": "Mon–Fri, 9:30–18:30 (SOC 24x7)",
+    "geo": {
+      "lat": 18.5642,
+      "lng": 73.7769
+    }
+  },
+  {
+    "name": "Nagpur delivery centre",
+    "kind": "plant",
+    "address": "Building 3, MIHAN SEZ, Khapri, Nagpur, Maharashtra 441108",
+    "phone": "+91 98765 43211",
+    "email": "nagpur@example.com",
+    "hours": "Mon–Fri, 9:30–18:30 (NOC 24x7)",
+    "geo": {
+      "lat": 21.045,
+      "lng": 79.048
+    }
+  },
+  {
+    "name": "Bengaluru sales office",
+    "kind": "office",
+    "address": "3rd floor, 100 Feet Road, Indiranagar, Bengaluru, Karnataka 560038",
+    "phone": "+91 98765 43212",
+    "email": "blr@example.com",
+    "hours": "Mon–Fri, 9:30–18:30",
+    "geo": {
+      "lat": 12.9719,
+      "lng": 77.6412
+    }
+  },
+  {
+    "name": "Private cloud racks (partner Tier III data centre)",
+    "kind": "warehouse",
+    "address": "TTC Industrial Area, Mahape, Navi Mumbai, Maharashtra 400710",
+    "phone": "+91 98765 43213",
+    "hours": "Visits by appointment only",
+    "geo": {
+      "lat": 19.1136,
+      "lng": 73.027
+    }
+  }
+]

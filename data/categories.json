@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "platforms",
+    "name": "SaaS platforms",
+    "summary": "Cloud software we build and run ourselves: ERP, HR and payroll, and field service apps for Indian businesses."
+  },
+  {
+    "slug": "cloud-and-security",
+    "name": "Cloud and security",
+    "summary": "Managed cloud, DevOps and a 24x7 security operations centre for companies that cannot afford downtime."
+  },
+  {
+    "slug": "engineering-services",
+    "name": "Engineering services",
+    "summary": "Dedicated product teams that design, build and maintain custom software, from MVP to enterprise scale."
+  }
+]

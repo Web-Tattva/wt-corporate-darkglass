@@ -1,0 +1,55 @@
+[
+  {
+    "slug": "auto-components-erp",
+    "client": "Sahyadri Auto Components",
+    "industry": "Manufacturing",
+    "title": "Three plants on one ERP, month-end closed in 3 days",
+    "challenge": "A Pune Tier-2 supplier ran three plants on separate desktop software and Excel. Month-end took 12 days and stock never matched the books.",
+    "solution": "Nexora ERP Cloud across all three plants with MRP, barcode stores and e-invoicing, plus FieldOps for the after-sales team.",
+    "result": "Month-end close fell from 12 to 3 days, inventory accuracy rose to 98.6% and e-invoices go out automatically with every dispatch.",
+    "products": [
+      "nexora-erp-cloud",
+      "fieldops-mobile"
+    ],
+    "metric": {
+      "value": "−75%",
+      "label": "month-end close time"
+    },
+    "sample": true
+  },
+  {
+    "slug": "nbfc-cloud-soc",
+    "client": "Pragati Finserv",
+    "industry": "NBFC",
+    "title": "RBI-ready cloud and a 24x7 SOC in 10 weeks",
+    "challenge": "A growing NBFC had its lending platform on a single on-premise server and an RBI inspection due in a quarter.",
+    "solution": "Migration to a multi-AZ AWS setup in Mumbai with Managed Cloud & DevOps, and SecureOps SOC monitoring with CERT-In reporting.",
+    "result": "No findings on IT infrastructure in the inspection, 99.98% uptime over the following year and a 31% lower hosting bill than the quote for on-premise hardware.",
+    "products": [
+      "managed-cloud-devops",
+      "secureops-soc"
+    ],
+    "metric": {
+      "value": "99.98%",
+      "label": "uptime in year one"
+    },
+    "sample": true
+  },
+  {
+    "slug": "hospital-payroll",
+    "client": "Vaidya Hospitals",
+    "industry": "Healthcare",
+    "title": "Payroll for 2,400 staff in under an hour",
+    "challenge": "A hospital chain across four cities processed payroll for nurses on rotating shifts by hand, with frequent errors and late salaries.",
+    "solution": "PeopleDesk HRMS with biometric attendance, roster-based overtime rules and state-wise statutory compliance.",
+    "result": "Payroll now closes in 50 minutes instead of 5 days, salary queries dropped by 80% and all PF and ESI filings are on time.",
+    "products": [
+      "peopledesk-hrms"
+    ],
+    "metric": {
+      "value": "50 min",
+      "label": "monthly payroll run"
+    },
+    "sample": true
+  }
+]

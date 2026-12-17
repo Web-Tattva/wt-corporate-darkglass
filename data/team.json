@@ -1,5 +1,26 @@
 [
-  { "name": "Asha Patil", "role": "Founder", "bio": "Started the business in 2015 and still leads every new project.", "sample": true },
-  { "name": "Rahul Deshmukh", "role": "Operations lead", "bio": "Makes sure every visit happens on time and to standard.", "sample": true },
-  { "name": "Neha Kulkarni", "role": "Customer care", "bio": "Your first point of contact for bookings and questions.", "sample": true }
+  {
+    "name": "Aditya Kulkarni",
+    "role": "Co-founder and CEO",
+    "bio": "Started Nexora in 2009 after eight years building enterprise software. Still demos the product to most new clients.",
+    "sample": true
+  },
+  {
+    "name": "Sneha Deshpande",
+    "role": "Co-founder and CTO",
+    "bio": "Leads 600 engineers across Pune and Nagpur. Architect of the Nexora platform and its multi-tenant cloud.",
+    "sample": true
+  },
+  {
+    "name": "Imran Shaikh",
+    "role": "Head of Cloud and Security",
+    "bio": "Built our NOC and SOC from a team of four. Previously ran infrastructure for a large Indian bank.",
+    "sample": true
+  },
+  {
+    "name": "Kavita Rao",
+    "role": "Chief Customer Officer",
+    "bio": "Owns implementations and support for 1,200 customers. Measured on renewals, not new sales.",
+    "sample": true
+  }
 ]

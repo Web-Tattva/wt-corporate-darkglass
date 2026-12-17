@@ -1,5 +1,38 @@
 [
-  { "name": "Priya S.", "location": "Kothrud", "quote": "On time, polite and the price was exactly what they quoted. Highly recommended.", "rating": 5, "sample": true },
-  { "name": "Amit K.", "location": "Baner", "quote": "Booked on WhatsApp in the morning and the job was done the same afternoon.", "rating": 5, "sample": true },
-  { "name": "Sneha R.", "location": "Viman Nagar", "quote": "Clear explanations and great follow-up. We have signed up for the annual plan.", "rating": 4, "sample": true }
+  {
+    "name": "Plant Head",
+    "company": "Auto component manufacturer, Chakan",
+    "quote": "We closed our first month-end on Nexora in four days instead of twelve. The implementation team sat with our stores staff until the numbers matched.",
+    "rating": 5,
+    "product": "nexora-erp-cloud",
+    "date": "Sep 2026",
+    "sample": true
+  },
+  {
+    "name": "CTO",
+    "company": "NBFC, Mumbai",
+    "quote": "Their SOC called us at 2 a.m. about a suspicious login, had it contained in 20 minutes and filed the CERT-In report before breakfast.",
+    "rating": 5,
+    "product": "secureops-soc",
+    "date": "Jul 2026",
+    "sample": true
+  },
+  {
+    "name": "HR Director",
+    "company": "Hospital chain, Maharashtra",
+    "quote": "Payroll for nurses on rotating shifts used to take five days. PeopleDesk does it in under an hour, and salary queries have almost stopped.",
+    "rating": 5,
+    "product": "peopledesk-hrms",
+    "date": "Jun 2026",
+    "sample": true
+  },
+  {
+    "name": "Service Manager",
+    "company": "Solar EPC company, Nagpur",
+    "quote": "FieldOps works in villages with no signal, which no other app we tried could do. First-time fix went from 61% to 84% in six months.",
+    "rating": 5,
+    "product": "fieldops-mobile",
+    "date": "Oct 2026",
+    "sample": true
+  }
 ]

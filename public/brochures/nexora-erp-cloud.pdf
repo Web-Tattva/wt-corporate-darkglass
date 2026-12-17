@@ -1,0 +1,66 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 2799 >>
+stream
+0.05 0.04 0.12 rg 0 742 595 100 re f
+BT /F2 20 Tf 1 1 1 rg 50 790 Td (Nexora ERP Cloud) Tj ET
+BT /F1 10 Tf 1 1 1 rg 50 763 Td (Nexora Cloudworks - sample product sheet \(demo content\)) Tj ET
+BT /F1 11 Tf 0.1 0.1 0.15 rg 50 712 Td () Tj ET
+BT /F1 10 Tf 0.1 0.1 0.15 rg 50 694 Td (Nexora ERP Cloud replaces spreadsheets and ageing desktop software with one cloud system for) Tj ET
+BT /F1 10 Tf 0.1 0.1 0.15 rg 50 677 Td (the whole business. Purchase, stores, production planning, quality, dispatch and accounts share) Tj ET
+BT /F1 10 Tf 0.1 0.1 0.15 rg 50 660 Td (one live database, so the numbers in a review meeting are the numbers on the shop floor.) Tj ET
+BT /F1 10 Tf 0.1 0.1 0.15 rg 50 643 Td (It ships with Indian compliance built in: e-invoicing and e-way bills through the GST portal) Tj ET
+BT /F1 10 Tf 0.1 0.1 0.15 rg 50 626 Td (APIs, TDS, multi-GSTIN branches and Tally export for your auditor. Implementation takes 8 to 14) Tj ET
+BT /F1 10 Tf 0.1 0.1 0.15 rg 50 609 Td (weeks with a fixed-scope plan.) Tj ET
+BT /F2 12 Tf 0.1 0.1 0.15 rg 50 592 Td (Specifications) Tj ET
+BT /F2 10 Tf 0.1 0.1 0.15 rg 50 573 Td (Modules) Tj ET
+BT /F1 9 Tf 0.1 0.1 0.15 rg 50 556 Td (Core modules: Purchase, inventory, production, quality, sales, finance) Tj ET
+BT /F1 9 Tf 0.1 0.1 0.15 rg 50 540 Td (Compliance: GST e-invoice, e-way bill, TDS, multi-GSTIN) Tj ET
+BT /F1 9 Tf 0.1 0.1 0.15 rg 50 524 Td (Mobile apps: Android and iOS approvals, stock lookup, dispatch) Tj ET
+BT /F2 10 Tf 0.1 0.1 0.15 rg 50 508 Td (Deployment) Tj ET
+BT /F1 9 Tf 0.1 0.1 0.15 rg 50 491 Td (Hosting: Managed cloud, AWS Mumbai region \(ap-south-1\)) Tj ET
+BT /F1 9 Tf 0.1 0.1 0.15 rg 50 475 Td (Data residency: All data stored in India) Tj ET
+BT /F1 9 Tf 0.1 0.1 0.15 rg 50 459 Td (Uptime SLA: 99.9% monthly) Tj ET
+BT /F2 10 Tf 0.1 0.1 0.15 rg 50 443 Td (Integrations) Tj ET
+BT /F1 9 Tf 0.1 0.1 0.15 rg 50 426 Td (APIs: REST and webhooks, OpenAPI documented) Tj ET
+BT /F1 9 Tf 0.1 0.1 0.15 rg 50 410 Td (Connectors: Tally, GST portal, banks \(H2H\), barcode and RFID printers) Tj ET
+BT /F2 10 Tf 0.1 0.1 0.15 rg 50 394 Td (Security) Tj ET
+BT /F1 9 Tf 0.1 0.1 0.15 rg 50 377 Td (Authentication: SSO \(SAML, Google, Microsoft\), 2FA) Tj ET
+BT /F1 9 Tf 0.1 0.1 0.15 rg 50 361 Td (Backups: Encrypted, every 6 hours, 35-day retention) Tj ET
+BT /F2 10 Tf 0.1 0.1 0.15 rg 50 345 Td (Commercials) Tj ET
+BT /F1 9 Tf 0.1 0.1 0.15 rg 50 328 Td (Users included: 25 named users) Tj ET
+BT /F1 9 Tf 0.1 0.1 0.15 rg 50 312 Td (Implementation: 8-14 weeks, fixed scope) Tj ET
+BT /F2 10 Tf 0.1 0.1 0.15 rg 50 296 Td (Pricing: From INR 24,900 / month + GST) Tj ET
+BT /F1 9 Tf 0.1 0.1 0.15 rg 50 279 Td () Tj ET
+BT /F1 9 Tf 0.1 0.1 0.15 rg 50 263 Td (Placeholder PDF generated for the Web Tattva demo. Replace with the client's real document.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000348 00000 n 
+0000000450 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3300
+%%EOF

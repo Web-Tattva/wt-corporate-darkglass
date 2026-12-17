@@ -33,11 +33,17 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const waHref = whatsappHref(site);
 
   return (
-    // suppressHydrationWarning: ThemeScript may add the "dark" class before React hydrates.
-    <html lang={site.locale} className={fontVariables} suppressHydrationWarning>
+    // suppressHydrationWarning: ThemeScript may change <html> before React hydrates.
+    // data-lite: CSS turns reveal animations off (see globals.css); HeavyEffect reads the same flag.
+    <html
+      lang={site.locale}
+      className={fontVariables}
+      data-lite={features.lite ? "" : undefined}
+      suppressHydrationWarning
+    >
       <head>
         <ThemeScript site={site} />
-        <style dangerouslySetInnerHTML={{ __html: tokensToCss() }} />
+        <style dangerouslySetInnerHTML={{ __html: tokensToCss(site.theme.colorPreset) }} />
         <noscript>
           <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
         </noscript>

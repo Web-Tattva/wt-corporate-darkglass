@@ -1,4 +1,4 @@
-import type { Day, Faq, Service, Site } from "@/lib/schema";
+import type { Day, Faq, Product, Site } from "@/lib/schema";
 import { absoluteUrl } from "@/lib/site-utils";
 
 import { CATEGORY_SCHEMA_TYPES } from "./categories";
@@ -93,15 +93,22 @@ export function breadcrumbJsonLd(site: Site, items: { name: string; path: string
   };
 }
 
-export function serviceJsonLd(site: Site, service: Service): JsonLdObject {
+/**
+ * Product JSON-LD. No `offers` (prices are "from" ranges, quoted per order) and no ratings:
+ * Google requires real reviews for those.
+ */
+export function productJsonLd(site: Site, product: Product): JsonLdObject {
   return {
     "@context": "https://schema.org",
-    "@type": "Service",
-    name: service.title,
-    description: service.summary,
-    url: absoluteUrl(site, `/services/${service.slug}`),
-    provider: { "@id": businessId(site) },
-    areaServed: { "@type": "City", name: site.contact.address.city },
+    "@type": "Product",
+    name: `${product.model} ${product.title}`,
+    model: product.model,
+    description: product.summary,
+    image: absoluteUrl(site, product.image.src),
+    url: absoluteUrl(site, `/products/${product.slug}`),
+    brand: { "@type": "Brand", name: site.business.name },
+    manufacturer: { "@id": businessId(site) },
+    additionalProperty: product.specs.slice(0, 10).map((s) => ({ "@type": "PropertyValue", name: s.label, value: s.value })),
   };
 }
 

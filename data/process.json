@@ -1,0 +1,22 @@
+[
+  {
+    "icon": "message",
+    "title": "Discovery call",
+    "description": "Tell us what you run today and what is not working. A solution architect joins the first call."
+  },
+  {
+    "icon": "layout-dashboard",
+    "title": "Live demo and proposal",
+    "description": "A demo on your own data where possible, then a fixed-scope proposal with timeline and price in 5 working days."
+  },
+  {
+    "icon": "rocket",
+    "title": "Implement and go live",
+    "description": "A named project manager runs weekly reviews, data migration and training until the system is live."
+  },
+  {
+    "icon": "life-buoy",
+    "title": "Run and improve",
+    "description": "Support, monitoring and a quarterly business review to plan what to improve next."
+  }
+]

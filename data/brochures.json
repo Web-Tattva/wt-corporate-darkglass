@@ -1,0 +1,72 @@
+[
+  {
+    "slug": "company-profile",
+    "title": "Company profile",
+    "description": "Who we are, our platforms, delivery centres, certifications and selected clients.",
+    "file": "/brochures/nexora-company-profile.pdf",
+    "size": "3 KB",
+    "pages": 1,
+    "format": "PDF",
+    "featured": true
+  },
+  {
+    "slug": "nexora-erp-cloud",
+    "title": "Nexora ERP Cloud",
+    "description": "Modules, compliance features, integrations and the implementation plan.",
+    "file": "/brochures/nexora-erp-cloud.pdf",
+    "size": "3 KB",
+    "pages": 1,
+    "format": "PDF",
+    "featured": true
+  },
+  {
+    "slug": "peopledesk-hrms",
+    "title": "PeopleDesk HRMS & Payroll",
+    "description": "Modules, statutory coverage, device integrations and pricing basis.",
+    "file": "/brochures/peopledesk-hrms.pdf",
+    "size": "3 KB",
+    "pages": 1,
+    "format": "PDF",
+    "featured": false
+  },
+  {
+    "slug": "fieldops-mobile",
+    "title": "FieldOps Mobile",
+    "description": "App features, offline mode, dispatch rules and reports.",
+    "file": "/brochures/fieldops-mobile.pdf",
+    "size": "3 KB",
+    "pages": 1,
+    "format": "PDF",
+    "featured": false
+  },
+  {
+    "slug": "managed-cloud-devops",
+    "title": "Managed Cloud & DevOps",
+    "description": "Scope of service, SLAs, escalation matrix and onboarding steps.",
+    "file": "/brochures/managed-cloud-devops.pdf",
+    "size": "3 KB",
+    "pages": 1,
+    "format": "PDF",
+    "featured": true
+  },
+  {
+    "slug": "secureops-soc",
+    "title": "SecureOps 24x7 SOC",
+    "description": "Coverage, response times, reports and compliance mapping.",
+    "file": "/brochures/secureops-soc.pdf",
+    "size": "3 KB",
+    "pages": 1,
+    "format": "PDF",
+    "featured": false
+  },
+  {
+    "slug": "custom-software-development",
+    "title": "Custom Software Development",
+    "description": "Team structure, engagement models, process and technology stack.",
+    "file": "/brochures/custom-software-development.pdf",
+    "size": "3 KB",
+    "pages": 1,
+    "format": "PDF",
+    "featured": false
+  }
+]

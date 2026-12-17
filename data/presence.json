@@ -1,0 +1,106 @@
+[
+  {
+    "name": "Pune",
+    "kind": "headquarters",
+    "geo": {
+      "lat": 18.52,
+      "lng": 73.86
+    }
+  },
+  {
+    "name": "Nagpur",
+    "kind": "plant",
+    "geo": {
+      "lat": 21.15,
+      "lng": 79.09
+    }
+  },
+  {
+    "name": "Bengaluru",
+    "kind": "office",
+    "geo": {
+      "lat": 12.97,
+      "lng": 77.59
+    }
+  },
+  {
+    "name": "Navi Mumbai",
+    "kind": "office",
+    "geo": {
+      "lat": 19.03,
+      "lng": 73.03
+    }
+  },
+  {
+    "name": "Delhi NCR",
+    "kind": "office",
+    "geo": {
+      "lat": 28.61,
+      "lng": 77.21
+    }
+  },
+  {
+    "name": "Dubai",
+    "kind": "office",
+    "geo": {
+      "lat": 25.2,
+      "lng": 55.27
+    }
+  },
+  {
+    "name": "Singapore",
+    "kind": "dealer",
+    "geo": {
+      "lat": 1.35,
+      "lng": 103.82
+    }
+  },
+  {
+    "name": "Nairobi",
+    "kind": "dealer",
+    "geo": {
+      "lat": -1.29,
+      "lng": 36.82
+    }
+  },
+  {
+    "name": "London",
+    "kind": "export",
+    "geo": {
+      "lat": 51.51,
+      "lng": -0.13
+    }
+  },
+  {
+    "name": "New Jersey",
+    "kind": "export",
+    "geo": {
+      "lat": 40.06,
+      "lng": -74.41
+    }
+  },
+  {
+    "name": "Sydney",
+    "kind": "export",
+    "geo": {
+      "lat": -33.87,
+      "lng": 151.21
+    }
+  },
+  {
+    "name": "Riyadh",
+    "kind": "export",
+    "geo": {
+      "lat": 24.71,
+      "lng": 46.68
+    }
+  },
+  {
+    "name": "Kathmandu",
+    "kind": "export",
+    "geo": {
+      "lat": 27.72,
+      "lng": 85.32
+    }
+  }
+]

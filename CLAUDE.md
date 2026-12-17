@@ -1,108 +1,235 @@
-# wt-base: Web Tattva base template
+# wt-corporate-3d: Corporate, Industrial & B2B, "3D Interactive"
 
-The starter every Web Tattva foundation (niche) template is created from, and through those, every client site.
-Frontend only for now. A backend will replace the data layer later.
+A Web Tattva **foundation template**, created from [wt-base](https://github.com/Web-Tattva/wt-base) (conventions shared with wt-services-simple). It covers the "Corporate, Industrial & B2B" family in the "3D Interactive" style: a dark technical "stage" band with a blueprint grid, mono labels, spec tables, and a real-time 3D model.
+
+Signature moment: a **3D machine in the hero that opens into an exploded view as you scroll** (desktop: the hero is 190vh with a sticky stage; every scroll step separates one part and highlights it in the numbered parts legend). A "Show exploded view" button does the same on touch screens and for keyboard users.
+
+The demo is a fictional machine-tool maker ("Vajra Machine Tools", GIDC Metoda, Rajkot, INR prices). Client sites and other niches are made by editing only `content/*.json`, `data/*.json`, `public/images/`, `public/brochures/` and the theme tokens.
+
+Frontend only. Forms (RFQ with file upload, job application, contact) are UI-only with mock responses (see `src/lib/forms.ts`). Files are validated in the browser and only their name, size and type are "sent". A backend will replace the data layer later.
 
 Also read `AGENTS.md`: this project uses Next.js 16, which differs from older Next.js. Check `node_modules/next/dist/docs/` before using an API you are unsure of.
 
+## Niches this template suits
+
+Companies that sell **products, capacity or projects to other businesses**, where the buyer checks specifications, certifications, plant capacity and references before asking for a quotation:
+
+- Manufacturers: machinery, industrial equipment, fabrication, steel, plastics, chemicals, pharmaceuticals, food processing, packaging, textiles and garments, furniture, electrical equipment, signboards, solar panels and renewable energy.
+- Construction and engineering: construction companies, civil contractors, building material suppliers, structural consultants, architects and engineering consultants.
+- Logistics and services: logistics and transport companies, storage and warehousing, security agencies, waste management, B2B suppliers and service providers.
+- Technology: software companies, IT service providers, cloud and hosting providers (use `products` as solutions/plans and `infrastructure` as data centres).
+- Agri-industry: poultry farms, fisheries (products = produce, infrastructure = farms and cold chain).
+
+What to rename per niche: "Products" can become "Solutions", "Services" or "Projects" (nav + `pages.products` + `blocks.products`), "Infrastructure" can be "Facilities", "Fleet" or "Data centres", and the 3D model should show something from the niche (see "Changing the 3D model").
+
+Not a good fit: consumer shops with carts (use a store template), appointment businesses (clinic/salon templates) or local trades priced per visit (wt-services-simple).
+
 ## Stack
 
-Next.js 16 (App Router, static export by default) · React 19 · TypeScript strict · Tailwind CSS 4 · shadcn/ui (Radix) · next/font · zod 4 · react-hook-form · motion (LazyMotion) · Lenis (optional) · pnpm.
+Next.js 16 (App Router, static export) · React 19 · TypeScript strict · Tailwind CSS 4 · shadcn/ui (Radix, only where needed) · next/font · zod 4 · react-hook-form · **React Three Fiber 9 + drei 10 + three.js** (hero only, lazy) · Lenis (optional) · pnpm. No other animation library: everything else is CSS.
 
 ## Rules (do not break these)
 
 1. **No business text inside components.** Every word a visitor can read comes from JSON:
-   - `content/site.json`: business info, contact, nav, footer, SEO, compliance flags, feature flags, page copy (`pages`), and UI microcopy (`ui`: button labels, form labels, error messages, aria-labels, 404 text).
+   - `content/site.json`: business info (incl. GSTIN, CIN), contact, nav, footer, SEO, compliance, feature flags, theme preset, section copy (`blocks`), page copy and section order (`pages`, incl. the 3D model's parts and colours), and UI microcopy (`ui`).
    - `content/legal.json`: legal page templates with `{{placeholders}}`.
-   - `data/*.json`: lists (services, team, testimonials, faqs, gallery, stats).
+   - `data/*.json`: lists (see "JSON files to edit" below).
    - If you need a new string, add it to the JSON **and** to the zod schema in `src/lib/schema.ts`, then pass it in as a prop.
-2. **All data access goes through `src/lib/data.ts`.** Pages and components never import JSON files and never `fetch` content. They call `getSite()`, `getServices()`, `getItem()`, and so on. `data.ts` is server-only. Form submission is `submitForm()` in the client-safe `src/lib/forms.ts`; the page passes `site.forms.endpoint` to the form as a prop. Keep these functions async and keep their return types stable: the backend will swap their bodies, not their signatures.
-3. **Every content file has a strict zod schema** in `src/lib/schema.ts`. Unknown keys are errors. When you add a field, update the schema, the JSON, and (if needed) `scripts/validate-content.ts`. `pnpm validate` must pass.
-4. **Keep the template generic.** No niche-specific wording, layouts, colours or features in wt-base. Niche ideas belong in a foundation template created from wt-base.
-5. **Visual values live in `src/theme/tokens.ts`** (colours, radius, shadow, spacing, motion) and `src/theme/fonts.ts`. Do not hard-code brand colours in components. Use the Tailwind utilities mapped in `src/app/globals.css` (`bg-primary`, `text-muted-foreground`, `bg-surface`, `py-section`, `max-w-site`, `font-heading`...).
-6. **Static-export safe.** No cookies/headers/request-time APIs, no server actions, no API routes, no `next.config` redirects/rewrites/headers. Every dynamic route has `generateStaticParams` and `dynamicParams = false`. Metadata routes use `export const dynamic = "force-static"`.
-7. **Performance budget: Lighthouse mobile 90+ on every page.** Do not add `<Reveal>` or any animation to above-the-fold content (it delays LCP). Never use `backdrop-blur`/`backdrop-filter` on fixed or sticky elements: measured on this template it added about 1.5 s of Total Blocking Time and cost 20+ Lighthouse points. Use a near-opaque background instead. Content images must be WebP/AVIF (run `pnpm images`), never large SVG illustrations: rasterising the old SVG hero placeholder alone cost about 1 s of main-thread time. Third-party embeds (maps, video, chat widgets) load on click, like `MapEmbed` and `YouTubeLite`. Client components import only what they need: never import `src/lib/site-utils.ts`, `schema.ts` values or `data.ts` from a client component unless that page really needs zod (only the contact form does). Use `src/lib/paths.ts` for client-safe helpers.
-8. **Accessibility.** One `<h1>` per page (Hero or PageHeader). Icons are decorative unless given a `label`. Interactive elements are at least 40px tall. External links open in a new tab and include `ui.externalLinkSuffix` for screen readers.
-9. **Honest content.** Placeholder testimonials, team members and stats carry `"sample": true` and show a visible "Sample" badge. Sample reviews are never emitted as structured data. `pnpm validate` blocks a live site (`demoBadge.enabled: false`) that still has sample items, example.com addresses or the sample phone number.
+2. **All data access goes through `src/lib/data.ts`.** Pages and components never import JSON files and never `fetch` content. `data.ts` is server-only. Form submission is `submitForm({ kind, input }, endpoint)` in the client-safe `src/lib/forms.ts` (`kind`: `contact` | `rfq` | `apply`). Keep these functions async with stable return types: the backend will swap their bodies, not their signatures.
+3. **Every content file has a strict zod schema** in `src/lib/schema.ts`. Unknown keys are errors. When you add a field, update the schema, the JSON, and (if needed) `scripts/validate-content.ts`. `pnpm validate` must pass. It also checks cross references (product → category, industries, brochure; case studies, testimonials and FAQs → products), that every brochure PDF and image exists, and internal links.
+4. **Keep the template generic within its family.** Nothing machine-tool-specific in components: machines exist only in the JSON, images and the 3D model's parts list.
+5. **Visual values live in `src/theme/tokens.ts`** (colours, presets, radius, shadow, spacing) and `src/theme/fonts.ts`. Do not hard-code colours in components; use the Tailwind utilities from `src/app/globals.css` (`bg-primary`, `bg-stage`, `text-stage-accent`, `bg-surface`, `py-section`, `max-w-site`, `font-heading`, `bg-blueprint`...). The 3D model's material colours are content (`pages.home.hero.model.colors`) because they describe the product.
+6. **Static-export safe.** No cookies/headers/request-time APIs, no server actions, no API routes, no `next.config` redirects/rewrites/headers. Every dynamic route has `generateStaticParams` and `dynamicParams = false`. Metadata and file routes (`sitemap`, `robots`, `og.png`, `world-dots.svg`) use `export const dynamic = "force-static"`.
+7. **Performance budget.** Lighthouse mobile performance 85+ (90+ with `features.lite`), and keep it there:
+   - three.js (~250 KB gzip) is **never** on the critical path. `<HeavyEffect trigger="interaction">` (`src/components/motion/heavy-effect.tsx`) server-renders the poster image, and only downloads the 3D chunk after the first scroll, touch, click or key press (or 3.5 s idle on mouse devices). It never loads under `features.lite`, `features.hero3d: false`, `prefers-reduced-motion` or data saver: the poster is the fallback. The canvas stops rendering (`frameloop="never"`) when the hero is off-screen.
+   - `<Reveal>` is a server `div` with a CSS scroll-driven animation (`animation-timeline: view()`), off under `lite` and reduced motion. Never put it on above-the-fold content (Lighthouse measures contrast mid-fade and fails it).
+   - Large SVG data stays out of the HTML: the presence map's ~2,500 land dots are a static file (`/world-dots.svg`, built by `src/app/world-dots.svg/route.ts`) painted through a CSS mask. Inline, it cost ~66 KB per page (HTML + RSC payload) and ~25 Lighthouse points.
+   - The blueprint grid (`.bg-blueprint`) is a 32px SVG tile. Two repeating 1px `linear-gradient`s looked the same but cost ~1 s of main-thread raster on a throttled phone.
+   - No `backdrop-blur` on fixed/sticky elements. Images are WebP (`pnpm images`). Map embeds and video load on click (`MapEmbed`, `YouTubeLite`).
+   - Keep Radix and zod off pages that do not need them. Do not re-export client components from `src/components/primitives/index.ts`. Never export constants from a `"use client"` file for server code (they become `undefined`); shared constants go in `src/lib/paths.ts`.
+   - Only the active font pairing is imported.
+8. **Accessibility.** One `<h1>` per page (HeroSection or PageHeader). Icons are decorative unless given a `label`. Interactive elements are at least 40px tall. External links open in a new tab and include `ui.externalLinkSuffix`. `<dl>` contains only `div > dt + dd`. Spec tables are real `<table>`s with `<th scope>`. The 3D canvas has an `aria-label`, and the parts legend is real text. The explode toggle is a button with `aria-pressed`.
+9. **Honest content.** Placeholder clients, case studies, certifications, testimonials, team and stats carry `"sample": true` and show a visible "Sample" badge. Sample reviews are never emitted as structured data, no AggregateRating is emitted, and Product JSON-LD has no offers or ratings. Client logos are typographic wordmarks of fictional names: never put a real company's logo on a demo. `pnpm validate` blocks a live site (`demoBadge.enabled: false`) that still has sample items, example.com addresses or the sample phone number.
+
+## Switching the colour preset and font pairing
+
+- **Colour:** `content/site.json` → `theme.colorPreset`:
+  - `"steel"` (default): steel blue + safety amber. Machinery, engineering, IT, logistics.
+  - `"forest"`: deep green + lime. Renewables, agri, food processing, waste management, packaging.
+  - `"ember"`: brick red + warm brass. Steel, fabrication, construction, building materials.
+  Presets live in `COLOR_PRESETS` in `src/theme/tokens.ts`; each overrides the accent tokens (`primary`, `ring`, `accent`...), the dark **stage** band (`stage`, `stage-foreground`, `stage-accent`) and the share-image colours. To add one, add its name to `COLOR_PRESET_NAMES` in `src/theme/presets.ts` and its overrides to `COLOR_PRESETS`, then check AA contrast for `primary-foreground` on `primary` and `stage-foreground` / `stage-accent` on `stage`. Change `pages.home.hero.model.colors` to match (body, accent, steel).
+- **Fonts:** change the one import in `src/theme/fonts.ts`:
+  - `./font-pairings/industrial` (default): Archivo headings + IBM Plex Sans body. Heavy industry, manufacturing.
+  - `./font-pairings/technical`: Space Grotesk headings + Inter body. IT, software, renewables, consultants.
+  To add a pairing, copy one of those files. It is an import and not a site.json value on purpose: next/font preloads every font a module imports.
+- Dark mode: `features.themeToggle` shows the switch; `theme.defaultMode` sets the first mode. The stage band stays dark in both modes.
+
+## Changing the 3D model
+
+The model is code, not a file: `src/components/motion/effects/machine-3d.tsx` builds a helical gear unit from three.js primitives in six groups (base frame, housing, gear set, shafts, motor, cover). Each group has an exploded offset in `OFFSETS`; the explode amount comes from scroll progress (0–1) and is staggered per part.
+
+- Light re-skin (most niches): change the six `parts` labels/details and the three `colors` in `site.json` → `pages.home.hero.model`, then re-capture the poster (see `images.md`).
+- New object: keep the `Machine3d` props (`progress`, `colors`, `ariaLabel`, `onReady`) and the six-group structure, and replace the geometry inside each `ExplodedPart` (e.g. a building's floors, a server rack's units, a solar panel's layers). Or load a CC0 glTF (≤ 2 MB, Draco-compressed) with drei's `useGLTF` and put each named mesh in an `ExplodedPart`. Put the `.glb` in `public/models/` and credit it in `docs/CREDITS.md`.
+- Always ship a poster: `pages.home.hero.model.poster` (WebP, ~900×750) is the LCP image, the lite-mode hero and the no-WebGL fallback.
+- `features.hero3d: false` turns the 3D off and keeps the poster and parts legend.
+
+## Sections
+
+Every section is a component in `src/components/sections/` that takes data and copy as props; none reads data itself. Each page lists its sections, in order, in `content/site.json` → `pages.<page>.sections`. Reorder or remove keys there; `SectionList` (`sections/registry.tsx`) renders them and alternates white/surface backgrounds by position. Sections with no data render nothing.
+
+All sections accept `SectionBaseProps`: `tone?: "default" | "surface"` and `id: string` (heading id for `aria-labelledby`). `SectionCopy` is `{ eyebrow?, title, subtitle? }` from `site.json` → `blocks.<key>`.
+
+### Shared sections (allowed on every page)
+
+Built with data by `sharedSections({ product?, showAll? })` in `registry.tsx`. On a product page, testimonials and FAQs filter to that product (falling back to the full list), and "products" excludes the current product.
+
+| Key | Component | Props (besides tone, id) | Data |
+| --- | --- | --- | --- |
+| `trustBadges` | `TrustBadges` | `copy`, `badges` | `data/trust-badges.json` |
+| `products` | `ProductsSection` → `ProductCard` | `copy`, `products`, `categories`, `learnMoreLabel`, `viewAll?` | `data/products.json` (featured), `data/categories.json` |
+| `industries` | `IndustriesSection` | `copy`, `industries`, `viewAll?` | `data/industries.json` (featured) |
+| `stats` | `StatsSection` (dark stage band, `AnimatedStat` count-up) | `copy`, `stats`, `locale`, `sampleLabel` | `data/stats.json` |
+| `process` | `ProcessSteps` | `copy`, `steps` | `data/process.json` |
+| `infrastructure` | `InfrastructureSection` | `copy`, `facilities`, `areaLabel`, `viewAll?` | `data/facilities.json` |
+| `certifications` | `CertificationsSection` → `CertificationBadge` | `copy`, `certifications`, `labels`, `sampleLabel`, `compact?`, `viewAll?` | `data/certifications.json` |
+| `clients` | `ClientsSection` → `ClientLogoWall` | `copy`, `clients`, `sampleLabel` | `data/clients.json` |
+| `presence` | `PresenceSection` → `PresenceMap` | `copy`, `points`, `labels` | `data/presence.json` |
+| `brochures` | `BrochuresSection` → `BrochureCard` | `copy`, `brochures`, `labels` | `data/brochures.json` (featured) |
+| `testimonials` | `ReviewsSection` | `copy`, `reviews`, `limit?`, `sampleLabel`, `productNames` | `data/testimonials.json` |
+| `leadership` | `TeamSection` | `copy`, `team`, `sampleLabel` | `data/team.json` |
+| `faq` | `FaqSection` | `copy?`, `faqs`, `limit?`, `viewAll?` | `data/faqs.json` |
+| `cta` | `CtaSection` (stage band) | `copy` (title, subtitle, primary/secondary links), `externalLabel` | `site.json` → `blocks.cta` |
+
+### Page-only sections
+
+| Page (`pages.…`) | Keys | Component (props) |
+| --- | --- | --- |
+| `home` | `hero` | `HeroSection` (`hero`, `labels`, `externalLabel`, `enable3d`) → `HeroMachineStage` |
+| `about` | `story`, `timeline`, `values` | `StorySection` (`story`), `TimelineSection` (`copy`, `milestones`), `ValuesSection` (`copy`, `items`) |
+| `products` | `catalog` | `ProductCatalog` (`categories`, `products`, `labels`): products grouped by category with anchor chips |
+| `products.detail` | `overview`, `specs`, `applications`, `brochure`, `related` | `ProductOverview` (`product`, `category`, `labels`, `rfqHref`), `SpecsSection` → `SpecTable`, `ChecklistSection` (`copy`, `items`), `BrochuresSection` (one brochure), `ProductsSection` (same category) |
+| `industries` | `industryList` | `IndustryList` (`industries`, `products`, `labels`) |
+| `infrastructure` | `facilityList`, `equipment` | `FacilityList` (`facilities`, `areaLabel`), `EquipmentSection` (`copy`, `equipment`, `labels`) |
+| `quality` | `qualityIntro`, `certificationList` | `QualityIntro` (`paragraphs`, `points`, `image`), `CertificationsSection` (full badges) |
+| `clients` | `clientWall`, `caseStudies` | `ClientsSection` (with industry), `CaseStudiesSection` (`copy`, `studies`, `productNames`, `sampleLabel`) |
+| `careers` | `perks`, `openings` | `ValuesSection`, `OpeningsSection` (`copy`, `openings`, `labels`, apply form copy) → `JobApply` |
+| `rfq` | `rfqForm` | `RfqSection` (`form`: RfqForm props, `aside` copy) → `RfqForm` |
+| `faq` | `faqList` | `FaqSection` (all FAQs) |
+| `contact` | `contactMain`, `offices`, `map` | `ContactMain` (`site`, `products`, `privacyHref`), `OfficesSection` (`copy`, `offices`, `labels`), `MapSection` (`copy`, `embed`) |
+
+Current demo order: home = hero, trustBadges, products, industries, stats, infrastructure, certifications, presence, clients, testimonials, brochures, cta.
+
+To add a section: build the component with props, add its key to `SHARED_SECTION_KEYS` or `PAGE_SECTION_KEYS` in `schema.ts`, add its copy to `blocks` (schema + JSON), and register a render function in `sharedSections()` or in the page.
+
+### Family UI blocks (`src/components/features/`)
+
+| Component | What it does | Props |
+| --- | --- | --- |
+| `SpecTable` | Accessible two-column spec table (`<table>`, `<th scope="row">`); rows with a `group` are split into titled blocks. | `specs`, `caption`, `labels`, `showCaption?` |
+| `BrochureCard` | Downloadable PDF card: title, description, format, pages, size, `download` link. Files in `public/brochures/`. | `brochure`, `labels`, `headingLevel?` |
+| `CertificationBadge` | Seal-style certificate badge (standard, issuer, scope, valid until, number), compact variant for strips. | `certification`, `labels`, `sampleLabel`, `compact?` |
+| `AnimatedStat` | Count-up number when scrolled into view (IntersectionObserver); final value server-rendered and in `sr-only`; static under `lite` and reduced motion. | `value`, `decimals?`, `prefix?`, `suffix?`, `locale`, `duration?` |
+| `PresenceMap` | Dotted world map (Natural Earth mask from `/world-dots.svg`), markers by kind (headquarters, plant, office, dealer, export), dashed arcs from HQ, legend with counts. No tiles, no requests besides the mask. | `points`, `labels` |
+| `ClientLogoWall` | Grid of typographic client wordmarks (styles: serif, sans, mono, wide), optional industry line, Sample badges. Real logos only with the client's permission. | `clients`, `sampleLabel`, `showIndustry?` |
+| `HeroMachineStage` | Poster + lazy 3D model, scroll-driven explode, explode/assemble toggle, numbered parts legend that highlights each part as it separates. | `model`, `labels`, `enable3d` |
+| `RfqForm` | RFQ in three fieldsets (company, requirement, attachments) with drag-and-drop `FileField` (types, size and count checked in the browser). `?product=<slug>` preselects a product. Mock reference `RFQ-XXXXX`. | `copy`, `upload`, `errors`, `products`, `privacy`, `endpoint`... |
+| `JobApply` | "Apply now" button opening a native `<dialog>` with the application form and a one-file CV upload. Mock reference `JOB-XXXXX`. | `role`, `copy`, `upload`, `errors`, `privacy`, `endpoint`... |
+
+Upload limits (types, max size, max files) are in `UPLOAD_LIMITS` in `src/lib/schema.ts`.
+
+## Pages and routes
+
+`/` · `/about/` · `/products/` · `/products/<slug>/` · `/industries/` · `/infrastructure/` · `/quality/` · `/clients/` · `/careers/` · `/rfq/` (`?product=<slug>` preselects) · `/faq/` · `/contact/` · `/legal/<slug>/` · 404 · `/sitemap.xml` · `/robots.txt` · `/og.png` · `/world-dots.svg`.
+
+## JSON files to edit when adapting to a new niche
+
+| File | What to change |
+| --- | --- |
+| `content/site.json` | `business` (name, legal name, category, description, GSTIN, CIN, founding year), `contact`, `nav`, `footer`, `seo`, `theme.colorPreset`, `features` (`hero3d`, `lite`...), `compliance`, `blocks` (section headings), `pages` (copy + section order; `home.hero.model` parts, colours and poster), `ui` labels (spec table, brochure, RFQ and apply forms, upload hints, presence kinds, office kinds) |
+| `content/legal.json` | Usually unchanged; review wording for the niche |
+| `data/categories.json` | Product categories (slug, name, summary, icon) |
+| `data/products.json` | Products: slug, model, title, category, summary, description, icon, image, highlights, `specs` (label, value, group?), applications, industries, price text?, lead time?, brochure slug?, featured, seo |
+| `data/brochures.json` + `public/brochures/*.pdf` | Downloadable brochures (slug, title, description, file, size, pages, format, featured) |
+| `data/industries.json` | Industries served: slug, name, icon, summary, image, points, featured |
+| `data/certifications.json` | Certificates: standard, title, issuer, scope, number, valid until (`sample`) |
+| `data/facilities.json`, `data/equipment.json` | Plants/facilities (area, highlights, image) and equipment list (name, capacity, count) |
+| `data/clients.json`, `data/case-studies.json` | Client wordmarks and case studies (`sample`) |
+| `data/timeline.json` | About page milestones (year, title, text) |
+| `data/openings.json` | Job openings (slug, title, department, location, type, experience, summary, responsibilities, requirements) |
+| `data/offices.json` | Offices/plants/warehouses: name, kind, address, phone, email, hours, geo |
+| `data/presence.json` | Map points (name, kind, lat/lng) |
+| `data/team.json` | Leadership (`sample`) |
+| `data/testimonials.json` | Client quotes with company and product (`sample`) |
+| `data/faqs.json` | FAQs; `products` tags show them on product pages |
+| `data/stats.json`, `data/trust-badges.json`, `data/process.json` | Numbers band, trust row, "how we work" steps |
+| `public/images/`, `src/app/icon.svg` | Photos (WebP, ≤ ~200 KB) and favicon. Credit them in `docs/CREDITS.md`; prompts in `images.md` |
+| `src/theme/tokens.ts`, `src/theme/fonts.ts` | Only if the three presets and two pairings are not enough |
+
+Icons are referenced by key; add missing lucide icons to `src/components/primitives/icon-names.ts` and `icon-registry.ts`. Set `business.category` (see `src/lib/seo/categories.ts`: `manufacturer`, `industrial-supplier`, `logistics`, `warehousing`, `energy-company`...) so JSON-LD uses the right schema.org type.
 
 ## Map of the code
 
 ```
-content/site.json          business + page copy + UI strings + flags (single source of text)
-content/legal.json         privacy / terms / refund / shipping templates ({{placeholders}})
-data/*.json                services, team, testimonials, faqs, gallery, stats
-public/images/             images (ship pre-optimised WebP/AVIF/SVG: no optimiser in static export)
-scripts/validate-content.ts  `pnpm validate`: schemas + cross-file checks
-scripts/postbuild.ts       flattens prefetch files in out/ (works around a Next.js export bug on Windows)
-scripts/optimize-images.ts `pnpm images`: JPG/PNG -> WebP
-src/lib/schema.ts          zod schemas + types for all content and forms
-src/lib/data.ts            data access layer, server-only (the only thing a backend replaces, with forms.ts)
-src/lib/forms.ts           client-safe submitForm(kind, input, endpoint)
-src/lib/site-utils.ts      server helpers: tel/WhatsApp/maps links, hours, absolute URLs
-src/lib/paths.ts           client-safe helpers (no imports)
-src/lib/routes.ts          static routes list (sitemap + link validation)
-src/lib/seo/               metadata builder, JSON-LD builders, category -> schema.org type
-src/theme/                 tokens.ts (design tokens -> CSS variables), fonts.ts (next/font)
-src/components/ui/         shadcn/ui source (edit sparingly; keep shadcn conventions)
-src/components/primitives/ Container, Section, Grid, Heading, Button, Card, Badge, Icon, Image, Modal, Drawer, Tabs, Accordion, SmartLink
-src/components/forms/      react-hook-form + zod fields (TextField, TextareaField, SelectField, CheckboxField)
-src/components/layout/     Header, MobileMenu, NavLinks, Footer, SiteLogo
-src/components/features/   WhatsAppButton, MobileCallBar, ContactForm, MapEmbed, YouTubeLite, CookieNotice, DemoBadge, JsonLd
-src/components/sections/   Hero, PageHeader, ServicesGrid, StatsBand, Testimonials, TeamGrid, FaqList, GalleryGrid, ContactDetails, CtaBand, ValuesGrid
-src/components/motion/     MotionProvider (reduced motion + lite flag), Reveal, SmoothScrollProvider (Lenis)
-src/components/theme/      ThemeScript (no-flash light/dark), ThemeToggle
-src/app/                   routes: / about services services/[slug] gallery faq contact legal/[slug] 404, sitemap.xml, robots.txt, og.png
+content/site.json          business + page copy/order + blocks + UI strings + flags + 3D model parts
+content/legal.json         privacy / terms templates ({{placeholders}})
+data/*.json                products, categories, brochures, industries, certifications, facilities, equipment,
+                           clients, case-studies, timeline, openings, offices, presence, team, testimonials,
+                           faqs, stats, trust-badges, process
+public/images/             WebP photos + hero-machine-poster.webp
+public/brochures/          PDF brochures
+scripts/validate-content.ts  `pnpm validate`: schemas + cross-file checks (refs, files, links, images, samples)
+src/lib/schema.ts          zod schemas + types; SHARED_SECTION_KEYS / PAGE_SECTION_KEYS; UPLOAD_LIMITS
+src/lib/data.ts            data access layer, server-only
+src/lib/forms.ts           client-safe submitForm({ kind: "contact" | "rfq" | "apply", input }, endpoint)
+src/lib/routes.ts          static routes, productPath, rfqPath
+src/lib/seo/               metadata, JSON-LD (Organization/LocalBusiness, Product, FAQ, breadcrumbs)
+src/theme/                 tokens.ts (tokens + COLOR_PRESETS), presets.ts, fonts.ts + font-pairings/
+src/components/sections/   all sections + registry.tsx (SectionList, sharedSections)
+src/components/features/   spec table, brochure card, certification badge, animated stat, presence map,
+                           client logo wall, hero machine stage, RFQ form, job apply, contact form...
+src/components/forms/      form fields incl. FileField (drag-and-drop upload UI)
+src/components/motion/     Reveal (CSS), HeavyEffect + effects/machine-3d.tsx, MotionProvider (lite flag)
+src/components/layout/     Header (full nav from xl, menu below), MobileMenu (Popover API), Footer
+src/app/                   routes listed above
 ```
 
 ## Commands
 
 ```bash
 pnpm dev          # local dev server
-pnpm validate     # validate all content (runs automatically before build)
-pnpm lint         # ESLint
-pnpm typecheck    # route types + tsc --noEmit
+pnpm validate     # validate all content (runs before build)
 pnpm check        # validate + lint + typecheck
 pnpm build        # validate + static export to out/
 pnpm preview      # serve out/ locally (after build)
 pnpm images       # convert public/images/*.jpg|png to optimised WebP
 ```
 
-Before you finish any change: `pnpm check && pnpm build` must pass.
+Before you finish any change: `pnpm check && pnpm build` must pass. Test at 360px width with no console errors.
 
 ## Feature flags (content/site.json)
 
 | Flag | Effect |
 | --- | --- |
-| `features.lite` | Turns off reveal animations and smooth scroll (fastest possible site). |
-| `features.smoothScroll` | Lenis smooth scrolling (off by default; ignored when `lite` or reduced motion). |
-| `features.whatsappButton` | Floating WhatsApp button with the prefilled `contact.whatsappMessage`. |
-| `features.mobileCallBar` | Sticky Call + WhatsApp bar on phones (the floating WhatsApp button then hides on phones). |
-| `features.themeToggle` | Light/dark switch in the header. `theme.defaultMode` sets the starting mode. |
-| `demoBadge.enabled` | "Demo website by Web Tattva" pill. **false = live client site** (stricter validation). |
-| `compliance.cookieNotice` | Cookie/storage notice. |
-| `compliance.legalPages.*` | Which legal pages are built and linked in the footer. |
-| `seo.noindex` | Keeps the site out of search engines (robots.txt disallow, meta noindex, empty sitemap). Use for demos. |
-| `forms.endpoint` | Empty = stub. An https URL = the contact form POSTs JSON there. |
+| `features.hero3d` | Lazy 3D model in the hero (poster only when false). |
+| `features.lite` | No 3D, no reveal animations, no count-up, no smooth scroll. Fastest site. |
+| `features.smoothScroll` | Lenis smooth scrolling (off by default; ignored under `lite` or reduced motion). |
+| `features.whatsappButton` | Floating WhatsApp button with `contact.whatsappMessage`. |
+| `features.mobileCallBar` | Sticky Call + WhatsApp bar on phones (off in the demo: B2B buyers use the RFQ). |
+| `features.themeToggle` | Light/dark switch. |
+| `theme.colorPreset` | `steel` / `forest` / `ember`. |
+| `demoBadge.enabled` | Demo pill. **false = live client site** (stricter validation). |
+| `compliance.cookieNotice`, `compliance.legalPages.*` | Cookie notice; which legal pages exist. |
+| `seo.noindex` | Keep out of search engines (demos). |
+| `forms.endpoint` | Empty = mock responses. An https URL = contact, RFQ and application forms POST JSON there (file metadata only). |
 
-## How to adapt this template to a niche
+## Measured performance (Lighthouse 12, mobile, simulated throttling, local static build)
 
-Goal: a foundation template (e.g. `wt-dentist`, `wt-restaurant`) that still follows every rule above.
+Home 83–87, product detail 87, products 87, contact 86, RFQ 82 (react-hook-form + zod + upload UI). With `features.lite`: home 87, product detail 89, RFQ 85. FCP ≈ 0.9–1.2 s, LCP ≈ 3.2–3.5 s (the hero poster / product photo), TBT 190–440 ms, CLS 0. Accessibility and Best Practices 100. SEO 66–69 only because the demo is `noindex`. three.js is not loaded during the Lighthouse run (it waits for the first interaction).
 
-1. **Create the repo from the template.** On GitHub use "Use this template" on Web-Tattva/wt-base, or `gh repo create Web-Tattva/wt-<niche> --template Web-Tattva/wt-base --public --clone`. Then `pnpm install`.
-2. **Set the category.** `business.category` in `content/site.json` (see `src/lib/seo/categories.ts` for the list and the schema.org type each one maps to). Add a new key there if the niche is missing. Use `business.schemaType` only for one-off overrides.
-3. **Write niche sample content.** Replace the copy in `content/site.json` (`pages`, `nav`, `footer`, `seo`) and the lists in `data/*.json` with realistic, niche-specific sample content. Keep `"sample": true` on testimonials, team and stats. Keep `demoBadge.enabled: true` and `seo.noindex: true` in the foundation template.
-4. **Re-skin.** Change colours, radius and shadows in `src/theme/tokens.ts` (check AA contrast for every foreground/background pair), fonts in `src/theme/fonts.ts`, and `tokens.og` for the share image. Replace `public/images/*` with optimised images (drop JPG/PNG in, run `pnpm images`, use the .webp with the printed `width`/`height` in JSON; aim for at most about 200 KB each) and `src/app/icon.svg`.
-5. **Pick icons.** Content references icons by key. Add any missing lucide icon to `src/components/primitives/icon-names.ts` and `icon-registry.ts`.
-6. **Add niche data or pages, the right way.**
-   - New list (e.g. `data/menu.json`): add a zod schema in `schema.ts`, a getter in `data.ts` (validated, async), checks in `scripts/validate-content.ts`, then a section component that receives data and copy as props.
-   - New page (e.g. `src/app/menu/page.tsx`): copy in `site.json` → `pages.menu` (schema too), metadata via `pageMetadata()`, breadcrumbs JSON-LD, add the path to `src/lib/routes.ts` so the sitemap and link checks include it.
-   - New UI strings go in `site.json` → `ui` (and the schema).
-7. **Keep it shared.** If a change would help every niche (a bug fix, a better primitive), make it in wt-base first and pull it into the foundation templates.
-8. **Verify.** `pnpm check && pnpm build`, then run Lighthouse (mobile) on the home page and one inner page: 90+ on Performance, Accessibility, Best Practices and SEO.
+## Making a client site from this template
 
-## Making a client site from a foundation template
-
-1. Create the repo from the foundation template.
-2. Replace all of `content/site.json` and `data/*.json` with the client's real details. Remove or replace every `"sample": true` item.
-3. Set `url` to the real domain, `seo.noindex: false`, `demoBadge.enabled: false`, check `compliance` (legal pages, `jurisdiction`, `gstin`, `grievanceOfficer`, `legalLastUpdated`). Have the client review the legal text: it is a generic starting point, not legal advice.
-4. `pnpm build` (validation will refuse placeholders on a live site), then deploy.
+1. Create the repo: `gh repo create Web-Tattva/<client> --template Web-Tattva/wt-corporate-3d --public --clone`, then `pnpm install`.
+2. Replace `content/site.json`, `data/*.json`, images and brochures with the client's details (table above). Remove or replace every `"sample": true` item.
+3. Re-skin or replace the 3D model and re-capture the poster ("Changing the 3D model").
+4. Set `url`, `seo.noindex: false`, `demoBadge.enabled: false`, check `compliance`. Have the client review the legal text: it is a generic starting point, not legal advice.
+5. `pnpm build` (validation refuses placeholders on a live site), then deploy `out/`.

@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "senior-full-stack-engineer",
+    "title": "Senior Full-Stack Engineer",
+    "department": "Product engineering",
+    "location": "Pune (hybrid)",
+    "type": "Full-time",
+    "experience": "5–8 years",
+    "summary": "Build features for Nexora ERP Cloud end to end, from database design to React interfaces, in a team of six.",
+    "responsibilities": [
+      "Design and build features in TypeScript, Node.js and React",
+      "Review code and mentor two to three engineers",
+      "Work with product managers on scope and estimates",
+      "Own the reliability of the services you build"
+    ],
+    "requirements": [
+      "Strong TypeScript and SQL",
+      "Experience with a production SaaS product",
+      "Comfortable with AWS and CI/CD",
+      "Clear written communication"
+    ]
+  },
+  {
+    "slug": "cloud-engineer-devops",
+    "title": "Cloud Engineer (DevOps)",
+    "department": "Cloud operations",
+    "location": "Pune or Nagpur",
+    "type": "Full-time",
+    "experience": "3–6 years",
+    "summary": "Run client cloud environments on AWS and Azure as their named engineer, with Terraform, Kubernetes and a lot of monitoring.",
+    "responsibilities": [
+      "Design and maintain client landing zones in Terraform",
+      "Handle escalations from the NOC and lead fixes",
+      "Run monthly cost reviews with clients",
+      "Take part in a fair on-call rotation"
+    ],
+    "requirements": [
+      "AWS or Azure associate certification",
+      "Hands-on Terraform and Kubernetes",
+      "Linux and networking basics",
+      "Calm under pressure"
+    ]
+  },
+  {
+    "slug": "soc-analyst-l2",
+    "title": "SOC Analyst, L2",
+    "department": "Security operations",
+    "location": "Pune",
+    "type": "Full-time, rotational shifts",
+    "experience": "2–5 years",
+    "summary": "Investigate alerts, hunt for threats and lead first response for clients of our 24x7 security operations centre.",
+    "responsibilities": [
+      "Triage and investigate SIEM and EDR alerts",
+      "Contain incidents and write clear incident reports",
+      "Tune detection rules to cut false positives",
+      "Coach L1 analysts on the shift"
+    ],
+    "requirements": [
+      "Experience with a SIEM and an EDR tool",
+      "Understanding of Windows, Linux and cloud logs",
+      "A security certification is a plus",
+      "Willing to work rotational shifts"
+    ]
+  },
+  {
+    "slug": "implementation-consultant-erp",
+    "title": "Implementation Consultant, ERP",
+    "department": "Customer success",
+    "location": "Nagpur (travel to client sites)",
+    "type": "Full-time",
+    "experience": "2–5 years",
+    "summary": "Take manufacturing clients live on Nexora ERP: map their processes, configure the system, train their teams and stay with them through the first month-end.",
+    "responsibilities": [
+      "Run process workshops at client plants",
+      "Configure modules and migrate opening data",
+      "Train users in stores, production and accounts",
+      "Support the client through go-live"
+    ],
+    "requirements": [
+      "Background in manufacturing or ERP implementation",
+      "Good knowledge of GST and inventory accounting",
+      "Comfortable presenting to plant heads",
+      "Fluent in English and Hindi or Marathi"
+    ]
+  }
+]

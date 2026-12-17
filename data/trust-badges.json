@@ -1,0 +1,27 @@
+[
+  {
+    "icon": "lock",
+    "title": "ISO 27001 certified",
+    "detail": "Security audited yearly"
+  },
+  {
+    "icon": "server",
+    "title": "Data stays in India",
+    "detail": "Mumbai + Hyderabad DR"
+  },
+  {
+    "icon": "activity",
+    "title": "99.97% uptime",
+    "detail": "SLA-backed"
+  },
+  {
+    "icon": "headphones",
+    "title": "24x7 support",
+    "detail": "15-minute P1 response"
+  },
+  {
+    "icon": "indian-rupee",
+    "title": "INR billing with GST",
+    "detail": "UPI AutoPay or NEFT"
+  }
+]

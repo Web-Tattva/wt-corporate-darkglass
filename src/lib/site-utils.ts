@@ -70,3 +70,8 @@ export function hoursRows(site: Site, ui: UiStrings): HoursRow[] {
   });
 }
 
+/** Link to the privacy page, or null when it is disabled in compliance.legalPages. */
+export function privacyHref(legalPages: { key: string; slug: string }[]): string | null {
+  const page = legalPages.find((p) => p.key === "privacy");
+  return page ? `/legal/${page.slug}` : null;
+}

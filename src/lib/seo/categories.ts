@@ -85,6 +85,13 @@ export const CATEGORY_SCHEMA_TYPES = {
 
   // Other local services
   laundry: "DryCleaningOrLaundry",
+
+  // Corporate, industrial and B2B (schema.org has no LocalBusiness "factory" subtype)
+  manufacturer: ["LocalBusiness", "Organization"],
+  "industrial-supplier": ["LocalBusiness", "Organization"],
+  logistics: ["LocalBusiness", "Organization"],
+  warehousing: ["LocalBusiness", "Organization"],
+  "energy-company": ["LocalBusiness", "Organization"],
 } as const satisfies Record<string, string | readonly string[]>;
 
 export type BusinessCategory = keyof typeof CATEGORY_SCHEMA_TYPES;

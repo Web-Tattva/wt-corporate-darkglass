@@ -62,7 +62,7 @@ export function CookieNotice({
       role="region"
       aria-label={policyLabel}
       className={cn(
-        "fixed inset-x-3 z-50 mx-auto max-w-xl rounded-xl border bg-card p-4 text-card-foreground shadow-lg sm:inset-x-6",
+        "fixed inset-x-3 z-50 mx-auto max-w-xl rounded-xl border bg-popover p-4 text-card-foreground shadow-lg sm:inset-x-6",
         aboveCallBar ? "bottom-[calc(4.75rem+env(safe-area-inset-bottom))] md:bottom-6" : "bottom-3 sm:bottom-6",
       )}
     >

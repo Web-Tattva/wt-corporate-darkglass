@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Compute nodes (2× 32-core, 512 GB RAM)",
+    "group": "Private cloud",
+    "capacity": "4,096 vCPU in total",
+    "count": 64
+  },
+  {
+    "name": "All-flash storage arrays",
+    "group": "Private cloud",
+    "capacity": "1.2 PB usable",
+    "count": 4
+  },
+  {
+    "name": "Hardware security modules",
+    "group": "Private cloud",
+    "capacity": "FIPS 140-2 Level 3",
+    "count": 2
+  },
+  {
+    "name": "Next-generation firewalls (HA pairs)",
+    "group": "Network and security",
+    "capacity": "40 Gbps threat throughput",
+    "count": 6
+  },
+  {
+    "name": "SIEM and log platform",
+    "group": "Network and security",
+    "capacity": "80,000 events per second",
+    "count": 1
+  },
+  {
+    "name": "Internet links (multi-carrier)",
+    "group": "Network and security",
+    "capacity": "10 Gbps aggregate",
+    "count": 8
+  },
+  {
+    "name": "Device and browser test lab",
+    "group": "Engineering",
+    "capacity": "140 real Android and iOS devices",
+    "count": 1
+  },
+  {
+    "name": "CI/CD build agents",
+    "group": "Engineering",
+    "capacity": "3,000 builds per day",
+    "count": 48
+  }
+]

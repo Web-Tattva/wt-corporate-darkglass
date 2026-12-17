@@ -1,6 +1,27 @@
 [
-  { "value": "10+", "label": "Years of experience", "sample": true },
-  { "value": "2,500+", "label": "Happy customers", "sample": true },
-  { "value": "4.8/5", "label": "Average rating", "sample": true },
-  { "value": "7 days", "label": "Booking window", "sample": true }
+  {
+    "value": 1200,
+    "suffix": "+",
+    "label": "business customers",
+    "sample": true
+  },
+  {
+    "value": 3.5,
+    "decimals": 1,
+    "suffix": " lakh",
+    "label": "daily active users",
+    "sample": true
+  },
+  {
+    "value": 99.97,
+    "decimals": 2,
+    "suffix": "%",
+    "label": "platform uptime in 2025",
+    "sample": true
+  },
+  {
+    "value": 17,
+    "label": "years of building software",
+    "sample": true
+  }
 ]

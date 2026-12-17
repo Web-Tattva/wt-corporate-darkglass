@@ -2,103 +2,199 @@
   "url": "https://example.com",
   "locale": "en-IN",
   "business": {
-    "name": "Sample Business",
-    "legalName": "Sample Business Private Limited",
-    "tagline": "Reliable local service, done right.",
-    "description": "Sample Business is a trusted local service provider in Pune. We help families and businesses with friendly, on-time and fairly priced service.",
-    "category": "general",
-    "foundedYear": 2015,
-    "priceRange": "₹₹"
+    "name": "Nexora Cloudworks",
+    "legalName": "Nexora Cloudworks Pvt. Ltd. (Sample)",
+    "tagline": "Cloud ERP, HR and field apps, managed cloud and 24x7 security, built in Pune.",
+    "description": "Nexora Cloudworks is a fictional demo software company from Pune, Maharashtra. It builds and runs SaaS platforms for ERP, HR and payroll and field service, manages cloud infrastructure on AWS, Azure and Google Cloud, runs a 24x7 security operations centre, and builds custom software for Indian and international businesses.",
+    "category": "it-services",
+    "foundedYear": 2009,
+    "priceRange": "₹₹₹"
   },
   "contact": {
     "phone": "+91 98765 43210",
     "whatsapp": "919876543210",
-    "whatsappMessage": "Hi {name}, I found you on your website and would like to know more.",
+    "whatsappMessage": "Hello {name}, I would like a demo of your software.",
     "email": "hello@example.com",
     "address": {
-      "street": "Office 101, Sample Plaza, FC Road",
-      "locality": "Shivajinagar",
+      "street": "5th floor, Orion Tech Park, Baner–Balewadi Road",
+      "locality": "Baner",
       "city": "Pune",
       "region": "Maharashtra",
-      "postalCode": "411005",
+      "postalCode": "411045",
       "country": "India",
       "countryCode": "IN"
     },
     "geo": {
-      "lat": 18.5308,
-      "lng": 73.8475
+      "lat": 18.5642,
+      "lng": 73.7769
     },
     "hours": [
-      { "days": ["Mo", "Tu", "We", "Th", "Fr"], "opens": "09:30", "closes": "19:00" },
-      { "days": ["Sa"], "opens": "10:00", "closes": "16:00" }
+      {
+        "days": [
+          "Mo",
+          "Tu",
+          "We",
+          "Th",
+          "Fr"
+        ],
+        "opens": "09:30",
+        "closes": "18:30"
+      }
     ],
-    "hoursNote": "Closed on Sundays and public holidays."
+    "hoursNote": "Support, NOC and SOC run 24x7 for customers."
   },
   "social": [
-    { "platform": "facebook", "url": "https://www.facebook.com/", "label": "Facebook" },
-    { "platform": "instagram", "url": "https://www.instagram.com/", "label": "Instagram" },
-    { "platform": "youtube", "url": "https://www.youtube.com/", "label": "YouTube" },
-    { "platform": "linkedin", "url": "https://www.linkedin.com/", "label": "LinkedIn" }
+    {
+      "platform": "linkedin",
+      "url": "https://www.linkedin.com/",
+      "label": "LinkedIn"
+    },
+    {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/",
+      "label": "YouTube"
+    },
+    {
+      "platform": "x",
+      "url": "https://x.com/",
+      "label": "X"
+    }
   ],
-  "youtube": {
-    "channelUrl": "https://www.youtube.com/",
-    "featuredVideoId": "aqz-KE-bpKQ",
-    "featuredVideoTitle": "A short look at how we work"
-  },
+  "youtube": {},
   "nav": {
     "main": [
-      { "label": "Home", "href": "/" },
-      { "label": "About", "href": "/about" },
-      { "label": "Services", "href": "/services" },
-      { "label": "Gallery", "href": "/gallery" },
-      { "label": "FAQ", "href": "/faq" },
-      { "label": "Contact", "href": "/contact" }
+      {
+        "label": "Solutions",
+        "href": "/products"
+      },
+      {
+        "label": "Industries",
+        "href": "/industries"
+      },
+      {
+        "label": "Infrastructure",
+        "href": "/infrastructure"
+      },
+      {
+        "label": "Security",
+        "href": "/quality"
+      },
+      {
+        "label": "Clients",
+        "href": "/clients"
+      },
+      {
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "label": "Careers",
+        "href": "/careers"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
     ],
-    "cta": { "label": "Book a visit", "href": "/contact" }
+    "cta": {
+      "label": "Book a demo",
+      "href": "/rfq"
+    }
   },
   "footer": {
-    "about": "Friendly, reliable local service in Pune since 2015. Call or WhatsApp us any working day.",
+    "about": "Cloud software and managed services built in Pune and Nagpur. ISO 27001 certified, data hosted in India, 24x7 support for 1,200 businesses in 9 countries.",
     "columns": [
       {
-        "title": "Explore",
+        "title": "Solutions",
         "links": [
-          { "label": "About us", "href": "/about" },
-          { "label": "Services", "href": "/services" },
-          { "label": "Gallery", "href": "/gallery" },
-          { "label": "FAQ", "href": "/faq" },
-          { "label": "Contact", "href": "/contact" }
+          {
+            "label": "Nexora ERP Cloud",
+            "href": "/products/nexora-erp-cloud"
+          },
+          {
+            "label": "PeopleDesk HRMS",
+            "href": "/products/peopledesk-hrms"
+          },
+          {
+            "label": "Managed Cloud & DevOps",
+            "href": "/products/managed-cloud-devops"
+          },
+          {
+            "label": "SecureOps SOC",
+            "href": "/products/secureops-soc"
+          },
+          {
+            "label": "All solutions",
+            "href": "/products"
+          }
+        ]
+      },
+      {
+        "title": "Company",
+        "links": [
+          {
+            "label": "About us",
+            "href": "/about"
+          },
+          {
+            "label": "Infrastructure",
+            "href": "/infrastructure"
+          },
+          {
+            "label": "Security & compliance",
+            "href": "/quality"
+          },
+          {
+            "label": "Careers",
+            "href": "/careers"
+          },
+          {
+            "label": "FAQ",
+            "href": "/faq"
+          }
         ]
       }
     ],
     "copyright": "© {year} {name}. All rights reserved."
   },
   "seo": {
-    "titleTemplate": "%s | Sample Business",
-    "defaultTitle": "Sample Business | Reliable local service in Pune",
-    "description": "Sample Business offers reliable, fairly priced local services in Pune. Call or WhatsApp to book a visit.",
-    "keywords": ["local service Pune", "Sample Business", "Pune"],
+    "titleTemplate": "%s | Nexora Cloudworks",
+    "defaultTitle": "Nexora Cloudworks | Cloud ERP, HRMS and managed cloud",
+    "description": "Cloud ERP, HR and payroll, field service apps, managed cloud and a 24x7 SOC for Indian businesses. ISO 27001, data in India, 99.97% uptime.",
+    "keywords": [
+      "cloud ERP India",
+      "GST ERP for manufacturers",
+      "HRMS payroll software India",
+      "managed cloud services Pune",
+      "SOC as a service India",
+      "software company Pune"
+    ],
     "noindex": true
   },
   "compliance": {
-    "cookieNotice": true,
+    "cookieNotice": false,
     "legalPages": {
       "privacy": true,
       "terms": true,
-      "refund": true,
+      "refund": false,
       "shipping": false
     },
     "legalLastUpdated": "2026-12-01",
-    "jurisdiction": "Pune, Maharashtra"
+    "jurisdiction": "Pune, Maharashtra",
+    "gstin": "27AABCN1234F1Z5",
+    "cin": "U72200PN2009PTC123456"
   },
   "features": {
     "lite": false,
     "smoothScroll": false,
     "whatsappButton": true,
-    "mobileCallBar": true,
-    "themeToggle": true
+    "mobileCallBar": false,
+    "themeToggle": true,
+    "heroGlow": true
   },
   "theme": {
-    "defaultMode": "light"
+    "defaultMode": "dark",
+    "colorPreset": "indigo"
   },
   "demoBadge": {
     "enabled": true,
@@ -108,146 +204,543 @@
   "forms": {
     "endpoint": ""
   },
+  "blocks": {
+    "trustBadges": {
+      "title": "Why IT heads choose Nexora"
+    },
+    "products": {
+      "eyebrow": "Solutions",
+      "title": "Software that runs the business, not just the IT",
+      "subtitle": "Three SaaS platforms we build and run ourselves, plus cloud, security and engineering teams behind them."
+    },
+    "industries": {
+      "eyebrow": "Industries",
+      "title": "Built for regulated, real-world operations",
+      "subtitle": "From GST on a dispatch note to CERT-In reporting at 2 a.m., our software is configured for how your sector works."
+    },
+    "stats": {
+      "title": "Nexora in numbers"
+    },
+    "process": {
+      "eyebrow": "How we work",
+      "title": "From first call to go-live",
+      "subtitle": "A fixed scope, a named project manager and weekly reviews until the system is live."
+    },
+    "infrastructure": {
+      "eyebrow": "Infrastructure",
+      "title": "Two delivery centres, one private cloud",
+      "subtitle": "Engineering, NOC and SOC in Pune and Nagpur, private cloud racks in a Tier III data centre."
+    },
+    "certifications": {
+      "eyebrow": "Security & compliance",
+      "title": "Audited, certified, accountable",
+      "subtitle": "Independent audits every year. Reports and certificates are shared under NDA for vendor assessments."
+    },
+    "clients": {
+      "eyebrow": "Clients",
+      "title": "Trusted by 1,200 businesses",
+      "subtitle": "Sample client names. Real logos appear only with written permission."
+    },
+    "presence": {
+      "eyebrow": "Global presence",
+      "title": "Built in Pune, running in 9 countries",
+      "subtitle": "Delivery centres in India, offices in Bengaluru, Delhi NCR, Navi Mumbai and Dubai, partners in Singapore and Nairobi."
+    },
+    "brochures": {
+      "eyebrow": "Downloads",
+      "title": "Product sheets and company profile",
+      "subtitle": "Features, SLAs and pricing basis in one page each. PDF, no sign-up needed."
+    },
+    "testimonials": {
+      "eyebrow": "Client feedback",
+      "title": "What IT and operations heads say"
+    },
+    "leadership": {
+      "eyebrow": "Leadership",
+      "title": "The team accountable for your uptime"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Questions buyers ask us"
+    },
+    "cta": {
+      "title": "See it running on your own data",
+      "subtitle": "Book a 45-minute demo with a solution architect. We bring a sample of your process configured in the product, and a straight proposal within 5 working days.",
+      "primary": {
+        "label": "Book a demo",
+        "href": "/rfq"
+      },
+      "secondary": {
+        "label": "Talk to sales",
+        "href": "/contact"
+      }
+    }
+  },
   "pages": {
     "home": {
       "seo": {
-        "title": "Reliable local service in Pune",
-        "description": "Sample Business offers reliable, fairly priced local services in Pune. Call or WhatsApp to book a visit."
+        "title": "Cloud ERP, HRMS and managed cloud for Indian businesses",
+        "description": "Nexora Cloudworks builds cloud ERP, HR and payroll and field service apps, and runs managed cloud and a 24x7 SOC from Pune. Book a demo."
       },
+      "sections": [
+        "hero",
+        "trustBadges",
+        "products",
+        "stats",
+        "industries",
+        "process",
+        "certifications",
+        "presence",
+        "clients",
+        "testimonials",
+        "brochures",
+        "cta"
+      ],
       "hero": {
-        "eyebrow": "Serving Pune since 2015",
-        "title": "Reliable local service, done right the first time",
-        "subtitle": "Friendly experts, honest prices and on-time visits. Tell us what you need and we will take it from there.",
-        "primaryCta": { "label": "Book a visit", "href": "/contact" },
-        "secondaryCta": { "label": "Our services", "href": "/services" },
-        "highlights": ["Same-week appointments", "Transparent pricing", "Trained, verified staff"],
-        "image": {
-          "src": "/images/placeholder-hero.webp",
-          "alt": "Illustration of our team at work",
-          "width": 1200,
-          "height": 900
+        "eyebrow": "Cloud ERP · HRMS · Managed cloud · 24x7 SOC",
+        "title": "The operating system for India's growing businesses",
+        "titleAccent": "operating system",
+        "subtitle": "Cloud software for finance, people and field teams, run on managed cloud and watched by a 24x7 security team. Built in Pune, hosted in India, trusted by 1,200 companies.",
+        "primaryCta": {
+          "label": "Book a demo",
+          "href": "/rfq"
+        },
+        "secondaryCta": {
+          "label": "Explore solutions",
+          "href": "/products"
+        },
+        "highlights": [
+          "ISO 27001 and SOC 2 Type II",
+          "Data hosted in India",
+          "99.97% uptime in 2025"
+        ],
+        "showcase": {
+          "label": "Example Nexora dashboard showing revenue, orders, uptime and security alerts for a sample company",
+          "windowTitle": "app.nexora.example / Operations overview",
+          "status": "All systems operational",
+          "nav": [
+            {
+              "icon": "layout-dashboard",
+              "label": "Overview"
+            },
+            {
+              "icon": "boxes",
+              "label": "Inventory"
+            },
+            {
+              "icon": "users",
+              "label": "People"
+            },
+            {
+              "icon": "truck",
+              "label": "Field jobs"
+            },
+            {
+              "icon": "shield-check",
+              "label": "Security"
+            }
+          ],
+          "kpis": [
+            {
+              "label": "Revenue this month",
+              "value": "₹4.82 Cr",
+              "delta": "+12.4%",
+              "trend": "up"
+            },
+            {
+              "label": "Orders dispatched",
+              "value": "18,240",
+              "delta": "+8.1%",
+              "trend": "up"
+            },
+            {
+              "label": "Platform uptime",
+              "value": "99.98%",
+              "delta": "30 days",
+              "trend": "flat"
+            },
+            {
+              "label": "Open incidents",
+              "value": "2",
+              "delta": "−6",
+              "trend": "down"
+            }
+          ],
+          "chart": {
+            "title": "Orders by month",
+            "caption": "Sample data · FY 2026–27",
+            "labels": [
+              "Apr",
+              "May",
+              "Jun",
+              "Jul",
+              "Aug",
+              "Sep",
+              "Oct",
+              "Nov",
+              "Dec"
+            ],
+            "values": [
+              46,
+              52,
+              49,
+              61,
+              58,
+              67,
+              72,
+              80,
+              92
+            ]
+          },
+          "feed": {
+            "title": "Live activity",
+            "items": [
+              {
+                "title": "E-invoice batch filed",
+                "meta": "312 invoices · 2 min ago",
+                "status": "ok"
+              },
+              {
+                "title": "Payroll closed for Pune plant",
+                "meta": "1,184 employees · 14 min ago",
+                "status": "ok"
+              },
+              {
+                "title": "Suspicious login blocked",
+                "meta": "SOC · contained in 6 min",
+                "status": "warn"
+              },
+              {
+                "title": "Nightly backup verified",
+                "meta": "Mumbai → Hyderabad",
+                "status": "info"
+              }
+            ]
+          },
+          "chips": [
+            {
+              "icon": "lock",
+              "label": "ISO 27001 certified"
+            },
+            {
+              "icon": "activity",
+              "label": "P1 response in 15 min"
+            }
+          ]
         }
-      },
-      "services": {
-        "eyebrow": "What we do",
-        "title": "Services built around you",
-        "subtitle": "Pick a service to see what is included, or message us for something custom."
-      },
-      "stats": {
-        "title": "Trusted by our neighbours"
-      },
-      "testimonials": {
-        "eyebrow": "Reviews",
-        "title": "What our customers say"
-      },
-      "video": {
-        "eyebrow": "Watch",
-        "title": "See how we work",
-        "subtitle": "A two-minute look behind the scenes."
-      },
-      "faq": {
-        "eyebrow": "FAQ",
-        "title": "Questions, answered"
-      },
-      "cta": {
-        "title": "Ready when you are",
-        "subtitle": "Call, WhatsApp or send a message. We usually reply within an hour on working days.",
-        "primary": { "label": "Contact us", "href": "/contact" },
-        "secondary": { "label": "View services", "href": "/services" }
       }
     },
     "about": {
       "seo": {
         "title": "About us",
-        "description": "Meet the team behind Sample Business and learn how we work."
+        "description": "Seventeen years of building and running business software from Pune: our story, milestones, values and leadership."
       },
       "header": {
-        "title": "About Sample Business",
-        "subtitle": "A small, local team that cares about doing the job properly."
+        "title": "About Nexora Cloudworks",
+        "subtitle": "A three-person software shop in Baner that grew into a 900-person product and services company, without losing the habit of answering the phone at 2 a.m."
       },
+      "sections": [
+        "story",
+        "stats",
+        "timeline",
+        "values",
+        "leadership",
+        "cta"
+      ],
       "story": {
-        "title": "Our story",
+        "title": "From custom projects to platforms we run ourselves",
         "paragraphs": [
-          "We started in 2015 with one simple promise: turn up on time, explain things clearly and charge a fair price.",
-          "Today our team serves hundreds of homes and businesses across Pune, and most of our new customers come from word of mouth."
+          "Nexora started in 2009 building custom software for manufacturers in Chakan and Bhosari. The same requests kept coming back: GST-proof invoicing, stock that matches the books, payroll that does not break when a rule changes. So in 2013 we turned that work into our first product.",
+          "Today we build and run three SaaS platforms, manage cloud infrastructure for 300 companies and watch 40,000 endpoints from our security operations centre. Around 900 people work across Pune, Nagpur and Bengaluru.",
+          "We still measure ourselves on one number: how many customers renew. In 2025 it was 96%."
         ],
         "image": {
-          "src": "/images/placeholder-about.webp",
-          "alt": "Our team in the office",
-          "width": 1200,
-          "height": 900
+          "src": "/images/about-team.webp",
+          "alt": "Engineers discussing work around laptops in a bright office",
+          "width": 1600,
+          "height": 1000
         }
       },
+      "timeline": {
+        "eyebrow": "Milestones",
+        "title": "Seventeen years, one codebase at a time"
+      },
       "values": {
-        "eyebrow": "How we work",
-        "title": "What you can expect",
+        "eyebrow": "What we believe",
+        "title": "How we build and run software",
         "items": [
-          { "icon": "clock", "title": "On time", "description": "We confirm a time slot and keep it." },
-          { "icon": "shield-check", "title": "Honest pricing", "description": "Clear quotes before any work starts." },
-          { "icon": "smile", "title": "Friendly team", "description": "Trained, verified and polite staff." }
+          {
+            "icon": "shield-check",
+            "title": "Security is the default",
+            "description": "Encryption, SSO and audit trails ship in every plan, not as an upsell."
+          },
+          {
+            "icon": "headphones",
+            "title": "Humans answer support",
+            "description": "Engineers, not bots, answer critical issues around the clock, in under 15 minutes."
+          },
+          {
+            "icon": "handshake",
+            "title": "Straight proposals",
+            "description": "Fixed scope, itemised prices and SLAs with service credits written into the contract."
+          },
+          {
+            "icon": "code",
+            "title": "You own your data",
+            "description": "Export everything at any time, in open formats, with no exit fee."
+          }
+        ]
+      }
+    },
+    "products": {
+      "seo": {
+        "title": "Solutions",
+        "description": "Nexora ERP Cloud, PeopleDesk HRMS, FieldOps Mobile, Managed Cloud & DevOps, SecureOps SOC and custom software development. Specifications and product sheets."
+      },
+      "header": {
+        "title": "Solutions",
+        "subtitle": "Platforms, cloud and security services and engineering teams, with full specifications and downloadable product sheets."
+      },
+      "sections": [
+        "catalog",
+        "brochures",
+        "cta"
+      ],
+      "detail": {
+        "sections": [
+          "overview",
+          "specs",
+          "applications",
+          "brochure",
+          "testimonials",
+          "faq",
+          "related",
+          "cta"
+        ],
+        "specsTitle": "Specifications",
+        "specsSubtitle": "Standard plan. Limits, SLAs and integrations can be changed for enterprise contracts.",
+        "applicationsTitle": "Typical use cases",
+        "brochureTitle": "Product sheet",
+        "relatedTitle": "Related solutions",
+        "quoteNote": "Prices are indicative, billed in INR with GST extra. Final price depends on users, modules and SLA."
+      }
+    },
+    "industries": {
+      "seo": {
+        "title": "Industries we serve",
+        "description": "Software and managed services for manufacturing, pharma, logistics, distribution, BFSI and healthcare."
+      },
+      "header": {
+        "title": "Industries we serve",
+        "subtitle": "The same ERP works differently in a pharma plant and a distribution warehouse. We configure for your sector and its regulators."
+      },
+      "sections": [
+        "industryList",
+        "clients",
+        "cta"
+      ],
+      "productsLabel": "Suggested solutions"
+    },
+    "infrastructure": {
+      "seo": {
+        "title": "Infrastructure and delivery centres",
+        "description": "Engineering centres in Pune and Nagpur, a 24x7 NOC and SOC, and private cloud racks in a Tier III data centre in Navi Mumbai."
+      },
+      "header": {
+        "title": "Infrastructure",
+        "subtitle": "1,00,000 sq ft of delivery centres, a 24x7 network and security operations centre, and our own private cloud racks."
+      },
+      "sections": [
+        "facilityList",
+        "equipment",
+        "certifications",
+        "cta"
+      ],
+      "equipment": {
+        "eyebrow": "Platform and equipment",
+        "title": "What runs behind the software",
+        "subtitle": "Partial list. A full asset register is shared under NDA for vendor security assessments."
+      },
+      "capabilitiesLabel": "Capabilities",
+      "areaLabel": "Size"
+    },
+    "quality": {
+      "seo": {
+        "title": "Security and compliance",
+        "description": "ISO 27001, ISO 9001, ISO 20000-1, SOC 2 Type II and CMMI Level 3. How we protect your data and keep your systems running."
+      },
+      "header": {
+        "title": "Security and compliance",
+        "subtitle": "Security and quality are audited by outsiders every year, and the reports are yours to read."
+      },
+      "sections": [
+        "qualityIntro",
+        "certificationList",
+        "process",
+        "faq",
+        "cta"
+      ],
+      "intro": {
+        "title": "Your data, protected at every layer",
+        "paragraphs": [
+          "Every platform is hosted in India, encrypted at rest and in transit, and monitored around the clock by our own SOC. Access is through SSO with two-factor authentication, and every change is recorded in an audit trail you can export.",
+          "Our information security, service management and privacy systems are certified, and SOC 2 Type II reports cover our SaaS platforms. Penetration tests by an independent firm run twice a year."
+        ],
+        "points": [
+          "Data hosted in India with DR in a second region",
+          "AES-256 encryption at rest, TLS 1.3 in transit",
+          "SSO, 2FA and role-based access in every plan",
+          "24x7 SOC with CERT-In 6-hour incident reporting",
+          "Independent penetration tests twice a year"
+        ],
+        "image": {
+          "src": "/images/quality-security.webp",
+          "alt": "Security dashboard showing networks safe and apps up to date",
+          "width": 1600,
+          "height": 1000
+        }
+      },
+      "certifications": {
+        "eyebrow": "Certificates",
+        "title": "Our certifications and audits",
+        "subtitle": "Certificate copies and audit reports are shared under NDA for vendor registration."
+      }
+    },
+    "clients": {
+      "seo": {
+        "title": "Clients and case studies",
+        "description": "Manufacturers, NBFCs, hospitals and distributors who run on Nexora, and what changed for them."
+      },
+      "header": {
+        "title": "Clients",
+        "subtitle": "1,200 businesses in 9 countries, from 50-person factories to listed companies."
+      },
+      "sections": [
+        "clientWall",
+        "caseStudies",
+        "testimonials",
+        "presence",
+        "cta"
+      ],
+      "caseStudies": {
+        "eyebrow": "Case studies",
+        "title": "Results our clients measured",
+        "subtitle": "Sample case studies showing the format. Replace with your own client stories."
+      }
+    },
+    "careers": {
+      "seo": {
+        "title": "Careers",
+        "description": "Join Nexora Cloudworks in Pune and Nagpur: openings in engineering, cloud, security and customer success."
+      },
+      "header": {
+        "title": "Careers at Nexora",
+        "subtitle": "Build software that 3.5 lakh people use every day. We hire engineers, analysts and consultants, and we invest in them for years."
+      },
+      "sections": [
+        "perks",
+        "openings",
+        "cta"
+      ],
+      "perks": {
+        "eyebrow": "Why join us",
+        "title": "A place to do the best work of your career",
+        "items": [
+          {
+            "icon": "graduation-cap",
+            "title": "Learning budget",
+            "description": "₹75,000 a year for courses and certifications, plus paid exam days."
+          },
+          {
+            "icon": "laptop",
+            "title": "Hybrid by default",
+            "description": "Three days in the office with your team, two wherever you work best."
+          },
+          {
+            "icon": "heart-pulse",
+            "title": "Health cover",
+            "description": "Family medical insurance including parents, from your first day."
+          },
+          {
+            "icon": "trending-up",
+            "title": "Grow inside",
+            "description": "Most of our team leads and architects joined us as engineers."
+          }
         ]
       },
-      "team": {
-        "eyebrow": "Team",
-        "title": "The people you will meet"
+      "openings": {
+        "eyebrow": "Open positions",
+        "title": "Current openings",
+        "subtitle": "Apply online with your CV. We reply to every application within 7 working days."
       },
-      "stats": {
-        "title": "In numbers"
-      }
+      "openApplication": "No matching role? Email your CV to careers@example.com and we will keep it on file for six months."
     },
-    "services": {
+    "rfq": {
       "seo": {
-        "title": "Services",
-        "description": "Explore the services offered by Sample Business in Pune."
+        "title": "Book a demo or request a proposal",
+        "description": "Tell us what you run today and what you need. Get a demo and a fixed-scope proposal within 5 working days."
       },
       "header": {
-        "title": "Our services",
-        "subtitle": "Everything we offer, with clear pricing and no surprises."
+        "title": "Book a demo or request a proposal",
+        "subtitle": "Tell us about your business and attach any process documents or RFP. A solution architect replies within one working day."
       },
-      "detail": {
-        "featuresTitle": "What is included",
-        "ctaTitle": "Interested in this service?",
-        "ctaSubtitle": "Call or WhatsApp us and we will help you book a convenient slot."
-      }
-    },
-    "gallery": {
-      "seo": {
-        "title": "Gallery",
-        "description": "Photos of our recent work and our workplace."
+      "sections": [
+        "rfqForm",
+        "process",
+        "faq"
+      ],
+      "form": {
+        "title": "Your requirement",
+        "subtitle": "Fields marked optional can be left empty. Documents you share stay confidential and are covered by our NDA."
       },
-      "header": {
-        "title": "Gallery",
-        "subtitle": "A look at our recent work."
-      }
+      "asideTitle": "What happens next",
+      "asidePoints": [
+        "A solution architect reviews your requirement and calls you within one working day.",
+        "We run a demo on a sample of your own process, online or at your office.",
+        "You receive a fixed-scope proposal with timeline, SLA and price within 5 working days."
+      ]
     },
     "faq": {
       "seo": {
         "title": "Frequently asked questions",
-        "description": "Answers to common questions about our services, pricing and bookings."
+        "description": "Answers about data hosting, implementation, support, SLAs, security and payments."
       },
       "header": {
         "title": "Frequently asked questions",
-        "subtitle": "Cannot find your answer? Call or WhatsApp us."
-      }
+        "subtitle": "Data, implementation, support and payments."
+      },
+      "sections": [
+        "faqList",
+        "cta"
+      ]
     },
     "contact": {
       "seo": {
         "title": "Contact us",
-        "description": "Call, WhatsApp, email or visit Sample Business in Pune."
+        "description": "Head office in Baner, Pune, delivery centre in Nagpur, sales office in Bengaluru. Phone, email and directions."
       },
       "header": {
         "title": "Contact us",
-        "subtitle": "We usually reply within an hour on working days."
+        "subtitle": "Sales, support and partnerships, at our offices and delivery centres."
       },
+      "sections": [
+        "contactMain",
+        "offices",
+        "map"
+      ],
       "form": {
         "title": "Send us a message",
-        "subtitle": "Share a few details and we will get back to you."
+        "subtitle": "For a demo or a proposal with documents, use the book a demo page."
       },
       "info": {
-        "title": "Reach us directly"
+        "title": "Head office"
+      },
+      "offices": {
+        "eyebrow": "Locations",
+        "title": "Offices, delivery centres and data centre"
       },
       "map": {
-        "title": "Find us"
+        "title": "Find our head office"
       }
     }
   },
@@ -265,16 +758,15 @@
     "whatsappAria": "Chat with us on WhatsApp",
     "email": "Email us",
     "getDirections": "Get directions",
-    "learnMore": "Learn more",
+    "learnMore": "View details",
     "viewAll": "View all",
-    "backToServices": "All services",
     "sampleBadge": "Sample",
     "externalLinkSuffix": "(opens in a new tab)",
     "contactInfo": {
       "phone": "Phone",
       "email": "Email",
       "address": "Address",
-      "hours": "Opening hours",
+      "hours": "Office hours",
       "closed": "Closed"
     },
     "days": {
@@ -305,37 +797,41 @@
         "name": "Your name",
         "phone": "Phone number",
         "email": "Email",
-        "service": "Service",
-        "message": "How can we help?",
+        "service": "Solution",
+        "message": "Your message",
         "consent": "I agree to be contacted about my enquiry and accept the privacy policy."
       },
       "placeholders": {
         "name": "Full name",
         "phone": "+91 98765 43210",
-        "email": "you@example.com",
-        "message": "Tell us a little about what you need"
+        "email": "you@company.com",
+        "message": "For example: we need payroll for 600 employees across two states"
       },
       "optional": "optional",
-      "selectService": "Not sure yet",
+      "selectService": "General enquiry",
       "submit": "Send message",
       "submitting": "Sending…",
       "successTitle": "Thank you!",
-      "successMessage": "Your message has been received. We will get back to you shortly.",
-      "errorMessage": "Something went wrong. Please try again, or call or WhatsApp us.",
+      "successMessage": "Thanks, your message has reached our team. We reply within one working day.",
+      "errorMessage": "Something went wrong. Please try again, or call or email us.",
       "errors": {
         "required": "This field is required.",
         "invalidEmail": "Please enter a valid email address.",
         "invalidPhone": "Please enter a valid phone number.",
         "tooShort": "This is too short.",
         "tooLong": "This is too long.",
-        "consent": "Please accept to continue."
+        "consent": "Please accept to continue.",
+        "fileType": "This file type is not accepted.",
+        "fileSize": "This file is too large.",
+        "fileCount": "Too many files attached."
       }
     },
     "footer": {
       "contact": "Contact",
       "legal": "Legal",
       "followUs": "Follow us",
-      "gstin": "GSTIN"
+      "gstin": "GSTIN",
+      "cin": "CIN"
     },
     "legal": {
       "lastUpdated": "Last updated"
@@ -345,6 +841,129 @@
       "title": "Page not found",
       "message": "The page you are looking for does not exist or has moved.",
       "cta": "Back to home"
+    },
+    "products": {
+      "allCategories": "All",
+      "specifications": "Specifications",
+      "parameter": "Parameter",
+      "value": "Value",
+      "highlights": "Key features",
+      "applications": "Use cases",
+      "leadTime": "Timeline",
+      "priceFrom": "Pricing",
+      "model": "Product code",
+      "requestQuote": "Book a demo",
+      "downloadBrochure": "Download product sheet",
+      "related": "Related solutions",
+      "empty": "No solutions in this category yet."
+    },
+    "brochure": {
+      "download": "Download",
+      "pages": "{count} pages",
+      "fileType": "File type"
+    },
+    "certifications": {
+      "issuer": "Issued by",
+      "validUntil": "Valid until",
+      "scope": "Scope",
+      "certificateNo": "Certificate no."
+    },
+    "presence": {
+      "kinds": {
+        "headquarters": "Head office",
+        "plant": "Delivery centre",
+        "office": "Office",
+        "dealer": "Partner",
+        "export": "Client market"
+      },
+      "mapLabel": "World map of our head office, delivery centres, offices, partners and client markets"
+    },
+    "careers": {
+      "location": "Location",
+      "type": "Type",
+      "experience": "Experience",
+      "department": "Department",
+      "apply": "Apply now",
+      "applyFor": "Apply for",
+      "responsibilities": "What you will do",
+      "requirements": "What you need",
+      "noOpenings": "There are no openings right now."
+    },
+    "upload": {
+      "drop": "Drag and drop documents here, or",
+      "browse": "browse",
+      "hint": "{types} · up to {size} each · max {count} files",
+      "hintSingle": "{types} · one file, up to {size}",
+      "remove": "Remove",
+      "selected": "Attached files"
+    },
+    "rfq": {
+      "labels": {
+        "company": "Company name",
+        "name": "Your name",
+        "designation": "Designation",
+        "email": "Work email",
+        "phone": "Phone",
+        "city": "City",
+        "product": "Solution",
+        "quantity": "Users or employees",
+        "requiredBy": "Go-live by",
+        "requirements": "What do you need?",
+        "drawings": "RFP, process notes or screenshots",
+        "consent": "I agree to be contacted about this enquiry and accept the privacy policy."
+      },
+      "placeholders": {
+        "company": "Company Pvt. Ltd.",
+        "requirements": "What you run today, number of plants or branches, the main problems, and any deadline",
+        "city": "e.g. Pune"
+      },
+      "groups": {
+        "company": "Company details",
+        "requirement": "Requirement",
+        "files": "Attachments"
+      },
+      "selectProduct": "Choose a solution",
+      "otherProduct": "Not sure / custom software",
+      "submit": "Request demo",
+      "submitting": "Sending…",
+      "successTitle": "Request received",
+      "successMessage": "Thank you {name}. Your reference is {reference}. A solution architect will call you within one working day.",
+      "referenceLabel": "Reference",
+      "startOver": "Send another request"
+    },
+    "apply": {
+      "labels": {
+        "name": "Full name",
+        "email": "Email",
+        "phone": "Phone",
+        "experience": "Total experience",
+        "resume": "CV / résumé",
+        "note": "Cover note",
+        "consent": "I agree that my application is stored for six months and accept the privacy policy."
+      },
+      "submit": "Submit application",
+      "submitting": "Submitting…",
+      "successTitle": "Application received",
+      "successMessage": "Thanks. Your reference for {role} is {reference}. Our talent team replies within 7 working days."
+    },
+    "offices": {
+      "kinds": {
+        "headquarters": "Head office",
+        "plant": "Delivery centre",
+        "office": "Sales office",
+        "warehouse": "Data centre"
+      }
+    },
+    "clients": {
+      "challenge": "Challenge",
+      "solution": "Solution",
+      "result": "Result",
+      "industry": "Industry"
+    },
+    "equipment": {
+      "name": "Item",
+      "capacity": "Capacity",
+      "count": "Qty"
     }
   }
 }

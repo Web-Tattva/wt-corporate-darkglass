@@ -15,7 +15,7 @@ type PageHeaderProps = {
 /** Top-of-page title block for inner pages. Renders the page's single <h1>. */
 export function PageHeader({ title, subtitle, breadcrumbs, breadcrumbLabel }: PageHeaderProps) {
   return (
-    <div className="border-b bg-surface">
+    <div className="bg-grid-glow overflow-hidden border-b border-glass-border bg-surface">
       <Container className="py-section-sm">
         {breadcrumbs && breadcrumbs.length > 1 ? (
           <nav aria-label={breadcrumbLabel} className="mb-4 text-sm text-muted-foreground">

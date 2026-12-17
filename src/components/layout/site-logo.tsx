@@ -18,13 +18,21 @@ export function SiteLogo({ site, homeLabel, className, preload = false }: SiteLo
   return (
     <Link
       href="/"
-      className={cn("inline-flex items-center gap-2 rounded-md font-heading text-lg font-bold tracking-tight", className)}
+      className={cn("inline-flex items-center gap-2 rounded-md font-heading text-lg font-bold tracking-tight whitespace-nowrap", className)}
       aria-label={`${name} – ${homeLabel}`}
     >
       {logo ? (
         <Image image={logo} noPlaceholder preload={preload} className="h-9 w-auto" sizes="160px" />
       ) : (
-        <span>{name}</span>
+        <>
+          {/* The initial is CSS content, so the link's visible text matches its accessible name. */}
+          <span
+            aria-hidden="true"
+            data-initial={name.charAt(0)}
+            className="flex size-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-stage-accent text-base font-bold text-primary-foreground shadow-[0_0_18px_-4px_var(--glow-1)] before:content-[attr(data-initial)]"
+          />
+          <span>{name}</span>
+        </>
       )}
     </Link>
   );
