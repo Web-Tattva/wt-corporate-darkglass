@@ -1,6 +1,5 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
 import { CircleCheck } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -10,7 +9,9 @@ import { CheckboxField, FileField, SelectField, TextareaField, TextField } from 
 import { Button } from "@/components/ui/button";
 import { submitForm } from "@/lib/forms";
 import { fillTemplate } from "@/lib/template";
-import { rfqFormSchema, UPLOAD_LIMITS, type RfqFormInput, type RfqFormValues, type UiStrings } from "@/lib/schema";
+import type { RfqFormInput, RfqFormValues, UiStrings } from "@/lib/form-schemas";
+import { lazyZodResolver } from "@/lib/lazy-resolver";
+import { UPLOAD_LIMITS } from "@/lib/upload-limits";
 
 type RfqFormProps = {
   copy: UiStrings["rfq"];
@@ -50,7 +51,7 @@ export function RfqForm({ copy, upload, errors, optionalLabel, errorMessage, pro
   const [result, setResult] = useState<{ reference: string; name: string } | null>(null);
   const [failed, setFailed] = useState(false);
   const form = useForm<RfqFormInput, unknown, RfqFormValues>({
-    resolver: zodResolver(rfqFormSchema),
+    resolver: lazyZodResolver<RfqFormInput, RfqFormValues>("rfq"),
     defaultValues: DEFAULTS,
     mode: "onTouched",
   });

@@ -1,6 +1,5 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
 import { CircleCheck, X } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
@@ -10,7 +9,9 @@ import { CheckboxField, FileField, TextareaField, TextField } from "@/components
 import { Button } from "@/components/ui/button";
 import { submitForm } from "@/lib/forms";
 import { fillTemplate } from "@/lib/template";
-import { applyFormSchema, UPLOAD_LIMITS, type ApplyFormInput, type ApplyFormValues, type UiStrings } from "@/lib/schema";
+import type { ApplyFormInput, ApplyFormValues, UiStrings } from "@/lib/form-schemas";
+import { lazyZodResolver } from "@/lib/lazy-resolver";
+import { UPLOAD_LIMITS } from "@/lib/upload-limits";
 
 type JobApplyProps = {
   role: string;
@@ -48,7 +49,7 @@ export function JobApply({
   const [failed, setFailed] = useState(false);
   const defaults: ApplyFormInput = { role, name: "", email: "", phone: "", experience: "", note: "", files: [], consent: false, company: "" };
   const form = useForm<ApplyFormInput, unknown, ApplyFormValues>({
-    resolver: zodResolver(applyFormSchema),
+    resolver: lazyZodResolver<ApplyFormInput, ApplyFormValues>("apply"),
     defaultValues: defaults,
     mode: "onTouched",
   });

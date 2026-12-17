@@ -342,25 +342,25 @@
           ],
           "kpis": [
             {
-              "label": "Revenue this month",
+              "label": "Revenue (Dec)",
               "value": "₹4.82 Cr",
               "delta": "+12.4%",
               "trend": "up"
             },
             {
-              "label": "Orders dispatched",
+              "label": "Dispatches",
               "value": "18,240",
               "delta": "+8.1%",
               "trend": "up"
             },
             {
-              "label": "Platform uptime",
+              "label": "Uptime",
               "value": "99.98%",
               "delta": "30 days",
               "trend": "flat"
             },
             {
-              "label": "Open incidents",
+              "label": "Incidents",
               "value": "2",
               "delta": "−6",
               "trend": "down"
@@ -859,7 +859,7 @@
     },
     "brochure": {
       "download": "Download",
-      "pages": "{count} pages",
+      "pages": "Pages: {count}",
       "fileType": "File type"
     },
     "certifications": {

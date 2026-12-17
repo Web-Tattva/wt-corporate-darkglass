@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "darkglass-dev", "runtimeExecutable": "pnpm", "runtimeArgs": ["exec", "next", "dev", "-p", "3351"], "port": 3351 },
+    { "name": "darkglass-preview", "runtimeExecutable": "pnpm", "runtimeArgs": ["exec", "serve", "out", "-l", "4351"], "port": 4351 }
+  ]
+}

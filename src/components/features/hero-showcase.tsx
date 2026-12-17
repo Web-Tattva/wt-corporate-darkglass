@@ -148,7 +148,7 @@ export function HeroShowcase({ showcase }: { showcase: HeroShowcaseData }) {
           key={chip.label}
           className={cn(
             "glass-panel absolute hidden items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium xl:flex",
-            i === 0 ? "top-16 -left-14" : "-right-12 bottom-20",
+            i === 0 ? "-top-5 left-12" : "right-12 -bottom-5",
           )}
         >
           <span className="flex size-6 items-center justify-center rounded-full bg-accent">

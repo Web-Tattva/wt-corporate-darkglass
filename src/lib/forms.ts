@@ -9,16 +9,13 @@
  * - otherwise it returns a MOCK response (a fake reference number) after a short delay.
  * A backend can replace this body later; the form UI does not change.
  */
-import {
-  applyFormSchema,
-  contactFormSchema,
-  rfqFormSchema,
-  type ApplyFormInput,
-  type ContactFormInput,
-  type FormKind,
-  type RfqFormInput,
-  type SubmitFormResult,
-} from "./schema";
+import type {
+  ApplyFormInput,
+  ContactFormInput,
+  FormKind,
+  RfqFormInput,
+  SubmitFormResult,
+} from "./form-schemas";
 
 type Submission =
   | { kind: "contact"; input: ContactFormInput }
@@ -33,7 +30,9 @@ function mockReference(kind: FormKind): string {
   return `${PREFIX[kind]}-${id}`;
 }
 
-function parseSubmission(submission: Submission) {
+/** Validates again before sending. The schemas are imported on demand (see lazy-resolver.ts). */
+async function parseSubmission(submission: Submission) {
+  const { applyFormSchema, contactFormSchema, rfqFormSchema } = await import("./form-schemas");
   switch (submission.kind) {
     case "contact":
       return contactFormSchema.safeParse(submission.input);
@@ -45,7 +44,7 @@ function parseSubmission(submission: Submission) {
 }
 
 export async function submitForm(submission: Submission, endpoint: string): Promise<SubmitFormResult> {
-  const parsed = parseSubmission(submission);
+  const parsed = await parseSubmission(submission);
   if (!parsed.success) return { ok: false, error: "invalid" };
 
   const { company, ...values } = parsed.data;

@@ -56,7 +56,7 @@ export function SectionHeading({
       )}
     >
       {eyebrow ? (
-        <p className="inline-flex items-center gap-2 rounded-full border border-glass-border bg-glass px-3 py-1 text-xs font-semibold tracking-wider text-highlight uppercase">
+        <p className="inline-flex w-fit items-center gap-2 rounded-full border border-glass-border bg-glass px-3 py-1 text-xs font-semibold tracking-wider text-highlight uppercase">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-stage-accent shadow-[0_0_8px_var(--stage-accent)]" />
           {eyebrow}
         </p>
