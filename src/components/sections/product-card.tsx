@@ -16,7 +16,7 @@ export function ProductCard({ product, categoryName, learnMoreLabel, headingLeve
   const Title = `h${headingLevel}` as const;
   const keySpecs = product.specs.slice(0, 2);
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden glass-card glass-hover rounded-xl">
+    <article className="group relative flex h-full flex-col overflow-hidden glass-card glass-hover rounded-xl focus-within:ring-2 focus-within:ring-ring/60">
       <div className="relative overflow-hidden bg-muted">
         <Image
           image={product.image}
